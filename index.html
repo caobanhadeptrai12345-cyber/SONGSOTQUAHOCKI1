@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góc ôn tập lớp 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — MODERN AURORA GLASSMORPHISM + BENTO GRID
+       Mặc định: Dark Mode hiện đại để nổi bật ánh sáng Aurora & kính mờ
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg: #050814;
+      --bg-elevated: rgba(15, 23, 42, 0.56);
+      --glass: rgba(17, 25, 48, 0.52);
+      --glass-strong: rgba(15, 23, 42, 0.72);
+      --glass-hover: rgba(30, 41, 72, 0.62);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-3: #a855f7;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+
+      --dot-color: rgba(148, 163, 184, 0.12);
+      --orb-opacity: 0.42;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.25);
+      --spotlight: rgba(255, 255, 255, 0.10);
+      --kbd-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: rgba(255, 255, 255, 0.72);
+      --glass: rgba(255, 255, 255, 0.66);
+      --glass-strong: rgba(255, 255, 255, 0.86);
+      --glass-hover: rgba(255, 255, 255, 0.90);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --accent-3: #9333ea;
+      --accent-soft: rgba(79, 70, 229, 0.10);
+
+      --dot-color: rgba(15, 23, 42, 0.09);
+      --orb-opacity: 0.28;
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.05);
+      --spotlight: rgba(79, 70, 229, 0.08);
+      --kbd-bg: rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       2. HELPER CSS .vec — VẼ MŨI TÊN VÉC-TƠ SẮC NÉT TRÊN ĐIỆN THOẠI
+       Không dùng ký tự Unicode kết hợp (U+20D7) để tránh lỗi ô vuông
+       Cách dùng: <span class="vec">F</span>, <span class="vec">a</span>
+       ===================================================================== */
+    .vec {
+      position: relative;
+      display: inline-block;
+      line-height: 1.1;
+      padding-top: 0.28em;
+      font-style: italic;
+    }
+
+    .vec::before {
+      content: "";
+      position: absolute;
+      top: 0.09em;
+      left: 0;
+      right: 0;
+      height: 0.085em;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .vec::after {
+      content: "";
+      position: absolute;
+      top: 0.01em;
+      right: -0.02em;
+      width: 0.22em;
+      height: 0.22em;
+      border-top: 0.085em solid currentColor;
+      border-right: 0.085em solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       3. NỀN AURORA MESH GRADIENT + SUBTLE DOT GRID (60FPS TRANSFORM)
+       ===================================================================== */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: var(--orb-opacity);
+      will-change: transform;
+      transition: opacity 0.35s ease;
+    }
+
+    .orb-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: -16%;
+      left: -10%;
+      background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: 12%;
+      right: -12%;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      animation: drift2 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      bottom: -14%;
+      left: 24%;
+      background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+      animation: drift3 24s ease-in-out infinite alternate;
+    }
+
+    .orb-4 {
+      width: 30vw;
+      height: 30vw;
+      max-width: 400px;
+      max-height: 400px;
+      bottom: 8%;
+      right: 18%;
+      background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+      animation: drift2 30s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+    }
+
+    @keyframes drift2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-7vw, 8vh, 0) scale(0.92); }
+    }
+
+    @keyframes drift3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.96); }
+      100% { transform: translate3d(6vw, -7vh, 0) scale(1.1); }
+    }
+
+    /* Lớp phủ chấm lưới mờ tạo chiều sâu công nghệ */
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    /* =====================================================================
+       4. FLOATING FROSTED GLASS NAVBAR
+       ===================================================================== */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+
+    .navbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 12px 0 16px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-trigger {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--glass-hover);
+    }
+
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--kbd-bg);
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text-secondary);
+      display: inline-grid;
+      place-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--glass-hover);
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.55);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(300px, calc(100vw - 24px));
+      z-index: 55;
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-link {
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drawer-link:hover {
+      background: var(--glass-hover);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .drawer-empty {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* =====================================================================
+       5. CONTAINER, HERO & SHIMMER CTA
+       ===================================================================== */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 56px 20px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      animation: fadeSlideUp 0.65s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(120deg, var(--text) 15%, var(--accent) 52%, var(--accent-2) 88%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: fadeSlideUp 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both, titleShine 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 100% center; }
+    }
+
+    .hero-desc {
+      margin: 0;
+      max-width: 560px;
+      font-size: clamp(0.96rem, 1.8vw, 1.08rem);
+      color: var(--text-muted);
+      animation: fadeSlideUp 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+      animation: fadeSlideUp 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Nút Shimmer Hover */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-shimmer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.36) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+
+    .btn-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-shimmer:hover::before {
+      transform: translateX(120%);
+    }
+
+    /* =====================================================================
+       6. BENTO GRID & EMPTY STATE VỚI VIỀN GRADIENT XOAY
+       ===================================================================== */
+    #subject-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    /* Khi SUBJECTS rỗng: Empty State kính mờ chiếm full hàng, viền sáng xoay */
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .empty-state-wrap {
+      grid-column: 1 / -1;
+      position: relative;
+      border-radius: 26px;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        var(--accent) 70deg,
+        var(--accent-2) 140deg,
+        var(--accent-3) 210deg,
+        transparent 280deg
+      );
+      animation: fadeSlideUp 0.75s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both, spinBorder 8s linear infinite;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes spinBorder {
+      to { --angle: 360deg; }
+    }
+
+    .empty-state {
+      position: relative;
+      border-radius: 24.5px;
+      padding: 64px 28px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-icon-float {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      display: grid;
+      place-items: center;
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .empty-desc {
+      margin: 0;
+      max-width: 500px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .empty-desc code {
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--kbd-bg);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      color: var(--text);
+    }
+
+    /* Thẻ Bento khi SUBJECTS có dữ liệu (Tilt 3D + Spotlight + Ripple) */
+    .bento-card {
+      grid-column: span 4;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.16s ease-out, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--spotlight), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: var(--glass-hover);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bento-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: var(--c, var(--accent));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .bento-arrow {
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .bento-card:hover .bento-arrow {
+      transform: translate(3px, -3px);
+      color: var(--text);
+    }
+
+    .bento-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .bento-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .bento-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .bento-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .bento-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--kbd-bg);
+      overflow: hidden;
+    }
+
+    .bento-bar {
+      height: 100%;
+      width: var(--p, 0%);
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--c, var(--accent)), var(--accent-2));
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Ripple effect khi bấm */
+    .ripple-el {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rippleAnim 0.6s ease-out forwards;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* =====================================================================
+       7. MODAL TÌM KIẾM NHANH (CTRL + K)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: start center;
+      padding: 12vh 16px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-modal {
+      width: min(560px, 100%);
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform: translateY(-10px) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .search-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .search-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-modal-input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+
+    .search-modal-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-modal-body {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .search-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* =====================================================================
+       8. RESPONSIVE & REDUCED MOTION
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .bento-card {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 40px 16px 64px;
+      }
+
+      .search-trigger span.search-label,
+      .search-trigger .kbd {
+        display: none;
+      }
+
+      .search-trigger {
+        width: 38px;
+        padding: 0;
+        justify-content: center;
+      }
+
+      .menu-btn {
+        display: inline-grid;
+      }
+
+      .bento-card {
+        grid-column: 1 / -1;
+      }
+
+      .empty-state {
+        padding: 48px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền Aurora Mesh Gradient (4 đốm sáng trôi mượt) -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <!-- Lớp phủ chấm lưới mờ tạo chiều sâu -->
+  <div class="dot-grid" aria-hidden="true"></div>
+
+  <!-- FLOATING FROSTED GLASS NAVBAR -->
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+          </svg>
+        </span>
+        <span>Góc ôn tập lớp 10</span>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="openSearch" aria-label="Tìm kiếm nhanh">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Tìm nhanh…</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Chuyển giao diện sáng tối"></button>
+
+        <button type="button" class="icon-btn menu-btn" id="openDrawer" aria-label="Mở menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu di động">
+    <div class="drawer-head">
+      <span>Điều hướng</span>
+      <button type="button" class="icon-btn" id="closeDrawer" aria-label="Đóng menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-links" id="drawerLinks"></div>
+  </aside>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Không gian ôn tập hiện đại · Sẵn sàng mở rộng</span>
+      </div>
+      <h1 class="hero-title">Góc ôn tập lớp 10</h1>
+      <p class="hero-desc">
+        Khung sườn Aurora Glassmorphism gọn nhẹ, mượt mà 60fps — sẵn sàng để bạn lắp từng môn học và tài liệu ôn thi theo cách riêng của mình.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn-shimmer" id="heroAction">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+          <span>Khám phá môn học</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Vùng Bento Grid (#subject-grid) -->
+    <section id="subject-grid" aria-label="Danh sách môn học"></section>
+  </main>
+
+  <!-- MODAL TÌM KIẾM NHANH (CTRL + K) -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Tìm kiếm môn học">
+    <div class="search-modal">
+      <div class="search-modal-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="search-modal-input" id="searchInput" placeholder="Gõ tên môn học để nhảy nhanh…">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="search-modal-body" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DANH SÁCH MÔN HỌC (HIỆN ĐANG ĐỂ TRỐNG)
+       Để thêm môn học mới, bạn chỉ cần thêm một đối tượng vào mảng SUBJECTS:
+       {
+         id: 'vat-ly',                  // Mã duy nhất (không dấu, viết liền)
+         title: 'Vật lý 10',            // Tên môn hiển thị trên thẻ
+         subtitle: '8 phần học · 85 TN',// Mô tả ngắn gọn
+         href: './vat-ly/index.html',   // Đường dẫn tới trang con trên GitHub Pages
+         icon: '⚡',                    // Emoji hoặc 1-2 ký tự
+         color: '#06b6d4',              // Màu nhấn chủ đạo (hex)
+         progress: 0                    // Tiến độ hoàn thành (0 đến 100)
+       }
+       ===================================================================== */
+    const SUBJECTS = [];
+
+    /* =====================================================================
+       2. CHẾ ĐỘ DARK / LIGHT MODE (MẶC ĐỊNH DARK MODE + LOCALSTORAGE)
+       ===================================================================== */
+    const THEME_KEY = 'ontap10_aurora_theme';
+    const $ = s => document.querySelector(s);
+
+    const SUN_ICON = `
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>`;
+
+    const MOON_ICON = `
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>`;
+
+    function applyTheme(mode) {
+      const theme = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      $('#themeToggle').innerHTML = theme === 'dark' ? SUN_ICON : MOON_ICON;
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+    } catch (e) {}
+    applyTheme(savedTheme);
+
+    $('#themeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    /* =====================================================================
+       3. RENDER BENTO GRID, EMPTY STATE & MOBILE DRAWER
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderApp() {
+      const grid = $('#subject-grid');
+      const drawerLinks = $('#drawerLinks');
+
+      if (!SUBJECTS.length) {
+        grid.innerHTML = `
+          <div class="empty-state-wrap">
+            <div class="empty-state">
+              <div class="empty-icon-float" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+                </svg>
+              </div>
+              <h2 class="empty-title">Chưa có môn học nào</h2>
+              <p class="empty-desc">
+                Thêm từng môn vào mảng <code>const SUBJECTS = []</code> ở đầu thẻ script để hiển thị các thẻ Bento tương tác tại đây.
+              </p>
+            </div>
+          </div>`;
+        drawerLinks.innerHTML = `<div class="drawer-empty">Chưa có môn học nào. Hãy thêm vào mảng <strong>SUBJECTS</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = SUBJECTS.map((sub, i) => {
+        const pct = Math.max(0, Math.min(100, Number(sub.progress) || 0));
+        return `
+          <a class="bento-card" href="${escapeHtml(sub.href || '#')}" style="--i:${i};--c:${escapeHtml(sub.color || '#6366f1')};--p:${pct}%">
+            <div class="bento-card-top">
+              <div class="bento-icon" aria-hidden="true">${escapeHtml(sub.icon || '📘')}</div>
+              <svg class="bento-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+            <h3 class="bento-title">${escapeHtml(sub.title || 'Môn học')}</h3>
+            <p class="bento-sub">${escapeHtml(sub.subtitle || '')}</p>
+            <div class="bento-progress-wrap">
+              <div class="bento-progress-meta">
+                <span>Tiến độ</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="bento-track"><div class="bento-bar"></div></div>
+            </div>
+          </a>`;
+      }).join('');
+
+      drawerLinks.innerHTML = SUBJECTS.map(sub => `
+        <a class="drawer-link" href="${escapeHtml(sub.href || '#')}">
+          <span>${escapeHtml(sub.icon || '📘')}</span>
+          <span>${escapeHtml(sub.title || 'Môn học')}</span>
+        </a>
+      `).join('');
+
+      attachCardEffects();
+    }
+
+    /* =====================================================================
+       4. HIỆU ỨNG 3D TILT, SPOTLIGHT THEO CHUỘT & RIPPLE
+       ===================================================================== */
+    function attachCardEffects() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.bento-card').forEach(card => {
+        if (!reduced) {
+          card.addEventListener('pointermove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = (x / rect.width) - 0.5;
+            const py = (y / rect.height) - 0.5;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            card.style.transform = `rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-3px)`;
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+          });
+        }
+
+        card.addEventListener('click', e => {
+          const rect = card.getBoundingClientRect();
+          const ripple = document.createElement('span');
+          const size = Math.max(rect.width, rect.height) * 0.4;
+          ripple.className = 'ripple-el';
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+          card.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 620);
+        });
+      });
+    }
+
+    /* =====================================================================
+       5. TÌM KIẾM NHANH (CTRL + K) & MOBILE DRAWER
+       ===================================================================== */
+    const searchModal = $('#searchModal');
+    const searchInput = $('#searchInput');
+    const searchResults = $('#searchResults');
+
+    function renderSearch(query = '') {
+      const q = query.trim().toLowerCase();
+      if (!SUBJECTS.length) {
+        searchResults.innerHTML = `<div class="search-empty">Chưa có môn học nào để tìm kiếm.</div>`;
+        return;
+      }
+      const matches = SUBJECTS.filter(s =>
+        `${s.title || ''} ${s.subtitle || ''}`.toLowerCase().includes(q)
+      );
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="search-empty">Không tìm thấy môn học phù hợp.</div>`;
+        return;
+      }
+      searchResults.innerHTML = matches.map(s => `
+        <a class="drawer-link" href="${escapeHtml(s.href || '#')}">
+          <span>${escapeHtml(s.icon || '📘')}</span>
+          <span>${escapeHtml(s.title || 'Môn học')}</span>
+        </a>
+      `).join('');
+    }
+
+    function openSearchModal() {
+      searchModal.classList.add('open');
+      searchInput.value = '';
+      renderSearch('');
+      setTimeout(() => searchInput.focus(), 40);
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.remove('open');
+    }
+
+    $('#openSearch').addEventListener('click', openSearchModal);
+    searchModal.addEventListener('click', e => {
+      if (e.target === searchModal) closeSearchModal();
+    });
+    searchInput.addEventListener('input', e => renderSearch(e.target.value));
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+        setDrawer(false);
+      }
+    });
+
+    const drawer = $('#drawer');
+    const drawerBackdrop = $('#drawerBackdrop');
+    function setDrawer(open) {
+      drawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+
+    $('#openDrawer').addEventListener('click', () => setDrawer(true));
+    $('#closeDrawer').addEventListener('click', () => setDrawer(false));
+    drawerBackdrop.addEventListener('click', () => setDrawer(false));
+
+    $('#heroAction').addEventListener('click', () => {
+      $('#subject-grid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Khởi chạy
+    renderApp();
+  </script>
+</body>
+</html>
