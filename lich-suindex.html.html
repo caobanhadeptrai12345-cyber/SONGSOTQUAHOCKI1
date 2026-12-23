@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử 10 — Góc ôn tập lớp 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #e07a5f;
+      --accent-2: #f4a261;
+      --accent-glow: rgba(224, 122, 95, 0.35);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --radius: 20px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.58);
+      --surface-hover: rgba(30, 41, 59, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --input-bg: rgba(2, 6, 23, 0.55);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --dot-color: rgba(255, 255, 255, 0.07);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.76);
+      --surface-hover: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --dot-color: rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Aurora Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.42;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .orb { opacity: 0.25; }
+    .orb.o1 { width: 420px; height: 420px; background: #e07a5f; top: -120px; left: -100px; }
+    .orb.o2 { width: 380px; height: 380px; background: #f4a261; top: 20%; right: -110px; animation-delay: -5s; }
+    .orb.o3 { width: 340px; height: 340px; background: #6366f1; bottom: -120px; left: 25%; animation-delay: -9s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* Container & Navbar */
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      transition: transform var(--transition), background var(--transition);
+    }
+    .brand:hover { transform: translateY(-1px); background: var(--surface-hover); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .btn-icon:hover { transform: rotate(12deg) scale(1.06); background: var(--surface-hover); }
+
+    /* Hero Bento */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(224, 122, 95, 0.14);
+      border: 1px solid rgba(224, 122, 95, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--surface-hover); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 0;
+      box-shadow: 0 10px 24px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ok {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: 0;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+    }
+
+    .progress-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), #10b981);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .chip.active, .chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(224, 122, 95, 0.16);
+    }
+    .search {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-width: 220px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--accent); }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .q-card {
+      position: relative;
+      text-align: left;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      animation: fadeUp 0.4s both;
+    }
+    .q-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+    }
+    .q-card.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.1), var(--surface) 60%);
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .q-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(224, 122, 95, 0.16);
+      color: var(--accent-2);
+    }
+    .q-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text-muted);
+    }
+    .q-card.done .q-status {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .q-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .q-meta {
+      margin-top: auto;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Detail View */
+    .detail-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.35s both;
+      overflow: hidden;
+    }
+    .stamp {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      padding: 6px 14px;
+      border: 2.5px solid var(--ok);
+      color: var(--ok);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      transform: rotate(-10deg) scale(1);
+      animation: stampIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    @keyframes stampIn {
+      from { transform: rotate(-18deg) scale(1.8); opacity: 0; }
+      to { transform: rotate(-10deg) scale(1); opacity: 1; }
+    }
+    .q-full {
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+      padding-right: 90px;
+    }
+    .hint-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .hint-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .hint-list li {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 0.35s forwards;
+    }
+    .draft-area {
+      margin-top: 18px;
+    }
+    .draft-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      line-height: 1.6;
+    }
+    textarea:focus { border-color: var(--accent); }
+    .detail-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .kbd-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    kbd {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--chip-bg);
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall 0.9s ease-out forwards;
+    }
+    @keyframes fall {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; }
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .q-full { padding-right: 0; }
+      .stamp { position: static; display: inline-block; margin-bottom: 10px; }
+      .search { width: 100%; }
+    }
+    @media print {
+      .aurora, .topbar, .hero-actions, .controls, .draft-area, .detail-nav, .kbd-hint, .btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .detail-card, .q-card, .hero { box-shadow: none; border: 1px solid #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">← Trang chủ</a>
+        <span class="pill">📜 Lịch sử 10</span>
+      </div>
+      <div class="topbar-left">
+        <span class="pill" id="xp-pill">⭐ 0 XP</span>
+        <button class="btn-icon" id="theme-btn" title="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    // Dữ liệu môn Lịch sử 10 (6 câu hỏi tự luận)
+    const SUBJECT_INFO = {
+      ten: "Lịch sử lớp 10",
+      ghiChu: "Học bài 4, 7, 8, 9. Đọc kĩ sách giáo khoa và vở ghi.",
+      cau: [
+        {
+          id: 1,
+          cauHoi: "Phát biểu ý kiến: Các cuộc cách mạng công nghiệp thời hiện đại đã thúc đẩy nhanh toàn cầu hóa và khu vực hóa kinh tế thế giới.",
+          goiY: [
+            "Đồng ý.",
+            "Internet, máy tính giúp trao đổi, mua bán, thanh toán nhanh.",
+            "Máy bay, tàu container làm giảm thời gian và chi phí vận chuyển.",
+            "Sản xuất được phân công giữa nhiều nước, công ty xuyên quốc gia lớn mạnh.",
+            "Liên kết mở rộng: WTO, EU, ASEAN, APEC.",
+            "Mặt trái: cạnh tranh, chênh lệch giàu nghèo, phụ thuộc lẫn nhau."
+          ]
+        },
+        {
+          id: 2,
+          cauHoi: "Viết đoạn văn khoảng 200 từ về thành tựu em ấn tượng nhất của cách mạng công nghiệp thời hiện đại.",
+          goiY: [
+            "Dàn ý (gợi ý: Internet):",
+            "Nguồn gốc: mạng ARPANET cuối thập niên 1960; World Wide Web khoảng năm 1990.",
+            "Vai trò: học tập, liên lạc, thương mại điện tử, làm việc từ xa.",
+            "Mặt trái: tin giả, lộ thông tin, lừa đảo, nghiện mạng.",
+            "Vì sao em ấn tượng."
+          ]
+        },
+        {
+          id: 3,
+          cauHoi: "Vì sao nhiều tôn giáo lớn được truyền bá và phát triển ở Đông Nam Á?",
+          goiY: [
+            "Vị trí trên đường biển, gần Ấn Độ và Trung Quốc.",
+            "Thương nhân, nhà truyền giáo qua lại nhiều.",
+            "Tín ngưỡng bản địa cởi mở, dễ dung hòa.",
+            "Vua chúa dùng tôn giáo để củng cố quyền lực.",
+            "Thời thực dân, Công giáo được đẩy mạnh truyền bá."
+          ]
+        },
+        {
+          id: 4,
+          cauHoi: "Nêu thành tựu tiêu biểu của văn minh Đông Nam Á thời cổ - trung đại. Em ấn tượng với thành tựu nào? Vì sao?",
+          goiY: [
+            "Tín ngưỡng, tôn giáo: thờ tổ tiên, Phật giáo, Hin-đu giáo, Hồi giáo.",
+            "Chữ viết: Chăm cổ, Khơ-me cổ, chữ Nôm.",
+            "Văn học: Riêm Kê, Truyện Kiều.",
+            "Kiến trúc: Ăng-co Vát, Bô-rô-bu-đua, Mỹ Sơn.",
+            "Gợi ý: Ăng-co Vát (thế kỉ XII) vì quy mô lớn, phù điêu tinh xảo."
+          ]
+        },
+        {
+          id: 5,
+          cauHoi: "Từ thành tựu văn minh Văn Lang – Âu Lạc, đề xuất giải pháp bảo tồn và phát huy văn hóa truyền thống.",
+          goiY: [
+            "Bảo vệ, tu bổ di tích và hiện vật.",
+            "Đưa di sản vào trường học.",
+            "Giữ lễ hội, phong tục tốt đẹp.",
+            "Số hóa, làm bảo tàng ảo.",
+            "Phát triển du lịch gắn với bảo tồn.",
+            "Học sinh tìm hiểu lịch sử và giới thiệu với bạn bè."
+          ]
+        },
+        {
+          id: 6,
+          cauHoi: "Viết đoạn văn khoảng 200 từ về thành tựu em ấn tượng nhất của các nền văn minh cổ trên đất nước Việt Nam.",
+          goiY: [
+            "Dàn ý (gợi ý: trống đồng Đông Sơn):",
+            "Thuộc văn minh Văn Lang – Âu Lạc, thể hiện trình độ luyện kim cao.",
+            "Hoa văn: ngôi sao, chim, thuyền, nhà sàn, người múa.",
+            "Công dụng: lễ hội, hiệu lệnh, biểu thị quyền uy.",
+            "Tiêu biểu: trống đồng Ngọc Lũ.",
+            "Cảm nghĩ của em."
+          ]
+        }
+      ]
+    };
+
+    const THEME_KEY = "ontap10_aurora_theme";
+    const DONE_KEY = "ontap10_lichsu_done";
+    const DRAFT_KEY = "ontap10_lichsu_drafts";
+
+    let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+    let drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}");
+    let currentFilter = "all";
+    let searchQuery = "";
+    let showHint = false;
+
+    const $ = (s) => document.querySelector(s);
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      $("#theme-btn").textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    $("#theme-btn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    };
+
+    function saveState() {
+      localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+      updateXP();
+    }
+
+    function updateXP() {
+      $("#xp-pill").textContent = `⭐ ${doneSet.size * 10} XP`;
+    }
+
+    function countWords(text) {
+      const clean = (text || "").trim();
+      return clean ? clean.split(/\s+/).length : 0;
+    }
+
+    function shootConfetti(x, y) {
+      const colors = ["#e07a5f", "#f4a261", "#10b981", "#38bdf8", "#a78bfa", "#facc15"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const dist = 60 + Math.random() * 110;
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * dist + 40 + "px");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    function pickRandom() {
+      const btn = $("#roulette-btn");
+      if (!btn) return;
+      btn.disabled = true;
+      let count = 0;
+      const total = SUBJECT_INFO.cau.length;
+      const timer = setInterval(() => {
+        const rnd = Math.floor(Math.random() * total) + 1;
+        btn.textContent = `🎲 Câu ${rnd}...`;
+        count++;
+        if (count >= 12) {
+          clearInterval(timer);
+          btn.disabled = false;
+          location.hash = `#${rnd}`;
+        }
+      }, 65);
+    }
+
+    function renderList() {
+      const total = SUBJECT_INFO.cau.length;
+      const doneCount = doneSet.size;
+      const pct = Math.round((doneCount / total) * 100);
+      const firstUndone = SUBJECT_INFO.cau.find(c => !doneSet.has(c.id))?.id || 1;
+
+      const filtered = SUBJECT_INFO.cau.filter(c => {
+        const matchFilter =
+          currentFilter === "all" ||
+          (currentFilter === "done" && doneSet.has(c.id)) ||
+          (currentFilter === "todo" && !doneSet.has(c.id));
+        const matchSearch = c.cauHoi.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchFilter && matchSearch;
+      });
+
+      $("#app").innerHTML = `
+        <section class="hero">
+          <div>
+            <div class="badge">✨ Ôn tập tự luận cuối kỳ I</div>
+            <h1>${SUBJECT_INFO.ten}</h1>
+            <p>${SUBJECT_INFO.ghiChu}</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="location.hash='#${firstUndone}'">
+                ${doneCount === total ? "🔁 Ôn lại từ câu 1" : "▶ Học câu tiếp theo"}
+              </button>
+              <button class="btn" id="roulette-btn" onclick="pickRandom()">🎲 Bốc câu ngẫu nhiên</button>
+            </div>
+          </div>
+          <div class="progress-box">
+            <div class="progress-head">
+              <span>Tiến độ đã thuộc</span>
+              <span>${doneCount} / ${total} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="progress-note">
+              ${doneCount === total ? "Tuyệt vời! Bạn đã thuộc hết 6 câu Lịch sử rồi." : "Mỗi câu đánh dấu đã thuộc sẽ cộng +10 XP."}
+            </div>
+          </div>
+        </section>
+
+        <div class="controls">
+          <div class="filters">
+            <button class="chip ${currentFilter === "all" ? "active" : ""}" data-f="all">Tất cả (${total})</button>
+            <button class="chip ${currentFilter === "todo" ? "active" : ""}" data-f="todo">Chưa thuộc (${total - doneCount})</button>
+            <button class="chip ${currentFilter === "done" ? "active" : ""}" data-f="done">Đã thuộc (${doneCount})</button>
+          </div>
+          <input class="search" id="search-input" type="search" placeholder="Tìm nhanh câu hỏi..." value="${searchQuery.replace(/"/g, "&quot;")}">
+        </div>
+
+        <section class="grid">
+          ${filtered.length ? filtered.map((c, idx) => {
+            const isDone = doneSet.has(c.id);
+            const words = countWords(drafts[c.id]);
+            return `
+              <button class="q-card ${isDone ? "done" : ""}" style="animation-delay:${idx * 50}ms" onclick="location.hash='#${c.id}'">
+                <div class="q-top">
+                  <span class="q-num">Câu ${c.id}</span>
+                  <span class="q-status">${isDone ? "✓ Đã thuộc" : "Chưa thuộc"}</span>
+                </div>
+                <div class="q-title">${c.cauHoi}</div>
+                <div class="q-meta">${c.goiY.length} ý gợi ý${words ? ` • Đã nháp ${words} từ` : ""}</div>
+              </button>
+            `;
+          }).join("") : `<p style="color:var(--text-muted)">Không tìm thấy câu hỏi phù hợp.</p>`}
+        </section>
+      `;
+
+      document.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => {
+          currentFilter = btn.dataset.f;
+          renderList();
+        };
+      });
+      const si = $("#search-input");
+      si.oninput = (e) => {
+        searchQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderList();
+        const newSi = $("#search-input");
+        newSi.focus();
+        newSi.setSelectionRange(pos, pos);
+      };
+    }
+
+    function renderDetail(id) {
+      const idx = SUBJECT_INFO.cau.findIndex(c => c.id === id);
+      const item = SUBJECT_INFO.cau[idx];
+      if (!item) { location.hash = ""; return; }
+      const isDone = doneSet.has(item.id);
+      const prevId = idx > 0 ? SUBJECT_INFO.cau[idx - 1].id : null;
+      const nextId = idx < SUBJECT_INFO.cau.length - 1 ? SUBJECT_INFO.cau[idx + 1].id : null;
+      const draft = drafts[item.id] || "";
+
+      $("#app").innerHTML = `
+        <div style="margin-bottom:14px">
+          <button class="btn" onclick="location.hash=''">← Danh sách câu hỏi</button>
+        </div>
+
+        <article class="detail-card">
+          ${isDone ? `<div class="stamp">ĐÃ THUỘC</div>` : ""}
+          <div class="badge">Câu ${item.id} / ${SUBJECT_INFO.cau.length}</div>
+          <div class="q-full">${item.cauHoi}</div>
+
+          <div class="hero-actions" style="margin-top:0">
+            <button class="btn btn-primary" id="toggle-hint">
+              ${showHint ? "🙈 Ẩn gợi ý / dàn ý" : "💡 Xem gợi ý / dàn ý"}
+            </button>
+            <button class="btn ${isDone ? "" : "btn-ok"}" id="toggle-done">
+              ${isDone ? "↺ Đánh dấu chưa thuộc" : "✓ Mình đã thuộc! (+10 XP)"}
+            </button>
+          </div>
+
+          ${showHint ? `
+            <div class="hint-box">
+              <ul class="hint-list">
+                ${item.goiY.map((line, i) => `<li style="animation-delay:${i * 75}ms">${line}</li>`).join("")}
+              </ul>
+            </div>
+          ` : ""}
+
+          <div class="draft-area">
+            <div class="draft-head">
+              <span>✍️ Ô nháp tự viết dàn ý / đoạn văn (tự lưu)</span>
+              <span id="word-count">${countWords(draft)} từ</span>
+            </div>
+            <textarea id="draft-box" placeholder="Thử gõ ý chính hoặc viết thử đoạn văn của bạn trước khi xem gợi ý...">${draft}</textarea>
+          </div>
+
+          <div class="detail-nav">
+            <div>${prevId ? `<button class="btn" onclick="location.hash='#${prevId}'">← Câu ${prevId}</button>` : ""}</div>
+            <div>${nextId ? `<button class="btn" onclick="location.hash='#${nextId}'">Câu ${nextId} →</button>` : `<button class="btn" onclick="location.hash=''">Hoàn tất danh sách</button>`}</div>
+          </div>
+        </article>
+
+        <div class="kbd-hint">
+          Phím tắt: <kbd>←</kbd> <kbd>→</kbd> chuyển câu • <kbd>Space</kbd> ẩn/hiện gợi ý
+        </div>
+      `;
+
+      $("#toggle-hint").onclick = () => {
+        showHint = !showHint;
+        renderDetail(id);
+      };
+
+      $("#toggle-done").onclick = (e) => {
+        if (doneSet.has(item.id)) {
+          doneSet.delete(item.id);
+        } else {
+          doneSet.add(item.id);
+          const rect = e.target.getBoundingClientRect();
+          shootConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+        saveState();
+        renderDetail(id);
+      };
+
+      const box = $("#draft-box");
+      box.oninput = () => {
+        drafts[item.id] = box.value;
+        $("#word-count").textContent = `${countWords(box.value)} từ`;
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+      };
+    }
+
+    function route() {
+      const id = Number(location.hash.slice(1));
+      showHint = false;
+      updateXP();
+      if (id >= 1 && id <= SUBJECT_INFO.cau.length) {
+        renderDetail(id);
+      } else {
+        renderList();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      const id = Number(location.hash.slice(1));
+      if (!id) return;
+      if (e.key === "ArrowLeft" && id > 1) location.hash = `#${id - 1}`;
+      if (e.key === "ArrowRight" && id < SUBJECT_INFO.cau.length) location.hash = `#${id + 1}`;
+      if (e.code === "Space") {
+        e.preventDefault();
+        showHint = !showHint;
+        renderDetail(id);
+      }
+    });
+
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</body>
+</html>
