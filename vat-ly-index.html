@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vật lý 10 — Góc ôn tập lớp 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --accent-glow: rgba(56, 189, 248, 0.32);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --radius: 22px;
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.58);
+      --surface-hover: rgba(30, 41, 59, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --input-bg: rgba(2, 6, 23, 0.55);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --dot-color: rgba(255, 255, 255, 0.07);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --input-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --dot-color: rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* CSS vector arrow helper (fixes missing Unicode U+20D7 on mobile) */
+    .vec {
+      display: inline-block;
+      position: relative;
+      font-style: italic;
+      line-height: 1.05;
+      padding-top: 0.22em;
+      margin: 0 0.04em;
+    }
+    .vec::before {
+      content: "";
+      position: absolute;
+      top: 0.05em;
+      left: 0;
+      right: 0;
+      height: 1.3px;
+      background: currentColor;
+    }
+    .vec::after {
+      content: "";
+      position: absolute;
+      top: -0.09em;
+      right: -0.02em;
+      width: 0.28em;
+      height: 0.28em;
+      border-top: 1.3px solid currentColor;
+      border-right: 1.3px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    /* Aurora Background */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.4;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    [data-theme="light"] .orb { opacity: 0.24; }
+    .orb.o1 { width: 420px; height: 420px; background: #38bdf8; top: -120px; left: -100px; }
+    .orb.o2 { width: 380px; height: 380px; background: #6366f1; top: 20%; right: -110px; animation-delay: -5s; }
+    .orb.o3 { width: 340px; height: 340px; background: #10b981; bottom: -120px; left: 25%; animation-delay: -9s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      transition: transform var(--transition), background var(--transition);
+    }
+    .brand:hover { transform: translateY(-1px); background: var(--surface-hover); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+    }
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .btn-icon:hover { transform: rotate(12deg) scale(1.06); background: var(--surface-hover); }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+    .progress-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--ok));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Breadcrumb / Back */
+    .crumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--surface-hover); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 0;
+      box-shadow: 0 10px 24px var(--accent-glow);
+    }
+    .btn-ok {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: 0;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Chapter Cards (Level 1) */
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .ch-card {
+      position: relative;
+      text-align: left;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      animation: fadeUp 0.35s both;
+      overflow: hidden;
+    }
+    .ch-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--ch-color, var(--accent));
+    }
+    .ch-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--ch-color, var(--accent));
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
+    }
+    .ch-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+    }
+    .ch-title { font-size: 1.2rem; font-weight: 800; margin: 0; }
+    .ch-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+    .ch-meta {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Lesson Cards (Level 2) */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .ls-card {
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform var(--transition), border-color var(--transition);
+      animation: fadeUp 0.32s both;
+    }
+    .ls-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .ls-card.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.1), var(--surface) 65%);
+    }
+    .ls-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ls-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+    .ls-status {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--text-muted);
+    }
+    .ls-card.done .ls-status { background: var(--ok-soft); color: var(--ok); }
+    .ls-title { font-size: 1.02rem; font-weight: 700; }
+    .ls-meta { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Lesson Detail (Level 3) */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      animation: fadeUp 0.3s both;
+    }
+    .formula-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      display: grid;
+      gap: 6px;
+    }
+    .q-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+    }
+    .q-text { font-weight: 600; font-size: 0.98rem; margin-bottom: 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      font: inherit;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .opt:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .opt.correct { border-color: var(--ok); background: var(--ok-soft); color: var(--text); font-weight: 600; }
+    .opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); color: var(--text); }
+    .explain {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border-left: 3px solid var(--ok);
+      background: rgba(16, 185, 129, 0.08);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <a class="brand" href="../index.html">← Trang chủ</a>
+        <span class="pill">⚡ Vật lý 10</span>
+      </div>
+      <div class="topbar-left">
+        <span class="pill" id="xp-pill">⭐ 0 XP</span>
+        <button class="btn-icon" id="theme-btn" title="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <script>
+    // DỮ LIỆU 3 CHƯƠNG VẬT LÝ 10 (Ấn vào chương -> hiện các bài -> ấn vào bài -> hiện công thức & câu hỏi)
+    const CHAPTERS = [
+      {
+        id: "ch1",
+        ten: "Chương I — Mở đầu",
+        moTa: "Làm quen với Vật lý, quy tắc an toàn và tính sai số phép đo.",
+        icon: "📏",
+        mau: "#38bdf8",
+        bai: [
+          {
+            id: "bai3",
+            ma: "Bài 3",
+            ten: "Thực hành tính sai số trong phép đo",
+            congThuc: [
+              "Giá trị trung bình: <b>A&#772; = (A<sub>1</sub> + A<sub>2</sub> + ... + A<sub>n</sub>) / n</b>",
+              "Sai số tuyệt đối mỗi lần đo: <b>ΔA<sub>i</sub> = |A&#772; − A<sub>i</sub>|</b>",
+              "Sai số tuyệt đối của phép đo: <b>ΔA = ΔA&#772; + ΔA<sub>dc</sub></b>",
+              "Sai số tỉ đối: <b>δA = (ΔA / A&#772;) × 100%</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Sai số dụng cụ thường được lấy bằng bao nhiêu khi không ghi rõ?",
+                opts: ["A. Một độ chia lớn nhất của dụng cụ", "B. Một nửa hoặc một độ chia nhỏ nhất (ĐCNN)", "C. Gấp đôi độ chia nhỏ nhất", "D. Bằng 0 trong mọi trường hợp"],
+                ans: 1,
+                giaiThich: "Sai số dụng cụ (ΔA<sub>dc</sub>) thường lấy bằng 1/2 hoặc 1 ĐCNN của dụng cụ đo."
+              },
+              {
+                q: "Cách ghi kết quả phép đo đúng chuẩn Vật lý là:",
+                opts: ["A. A = A&#772; × ΔA", "B. A = A&#772; ± ΔA", "C. A = ΔA / A&#772;", "D. A = A&#772; + δA"],
+                ans: 1,
+                giaiThich: "Kết quả phép đo luôn được viết dưới dạng A = A&#772; ± ΔA."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch2",
+        ten: "Chương II — Động học",
+        moTa: "Độ dịch chuyển, vận tốc, gia tốc, rơi tự do và chuyển động ném.",
+        icon: "🚀",
+        mau: "#6366f1",
+        bai: [
+          {
+            id: "bai4-5",
+            ma: "Bài 4 & 5",
+            ten: "Độ dịch chuyển, Tốc độ và Vận tốc",
+            congThuc: [
+              "Tốc độ trung bình: <b>v<sub>tb</sub> = s / t</b> (s là quãng đường)",
+              "Vận tốc trung bình: <b><span class='vec'>v</span><sub>tb</sub> = <span class='vec'>d</span> / t</b> (d là độ dịch chuyển)",
+              "Công thức cộng vận tốc: <b><span class='vec'>v</span><sub>13</sub> = <span class='vec'>v</span><sub>12</sub> + <span class='vec'>v</span><sub>23</sub></b>"
+            ],
+            cauHoi: [
+              {
+                q: "Một xe chạy 1 vòng tròn khép kín rồi quay về đúng vị trí xuất phát. Phát biểu nào đúng?",
+                opts: ["A. Quãng đường bằng 0, độ dịch chuyển khác 0", "B. Quãng đường khác 0, độ dịch chuyển bằng 0", "C. Cả hai đều bằng 0", "D. Tốc độ trung bình bằng 0"],
+                ans: 1,
+                giaiThich: "Điểm đầu trùng điểm cuối nên độ dịch chuyển d = 0, còn quãng đường s bằng chu vi vòng tròn (&gt; 0)."
+              }
+            ]
+          },
+          {
+            id: "bai8-9",
+            ma: "Bài 8 & 9",
+            ten: "Gia tốc & Chuyển động thẳng biến đổi đều",
+            congThuc: [
+              "Gia tốc: <b><span class='vec'>a</span> = Δ<span class='vec'>v</span> / Δt = (<span class='vec'>v</span> − <span class='vec'>v</span><sub>0</sub>) / t</b>",
+              "Vận tốc: <b>v = v<sub>0</sub> + a·t</b>",
+              "Độ dịch chuyển: <b>d = v<sub>0</sub>·t + ½a·t²</b>",
+              "Hệ thức độc lập: <b>v² − v<sub>0</sub>² = 2·a·d</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Trong chuyển động thẳng chậm dần đều, tích giữa gia tốc a và vận tốc v có dấu:",
+                opts: ["A. a · v &gt; 0", "B. a · v &lt; 0", "C. a · v = 0", "D. Luôn dương"],
+                ans: 1,
+                giaiThich: "Chậm dần đều thì <span class='vec'>a</span> ngược chiều <span class='vec'>v</span> nên a · v &lt; 0."
+              },
+              {
+                q: "Đồ thị vận tốc – thời gian (v − t) của chuyển động thẳng biến đổi đều là:",
+                opts: ["A. Đường thẳng nằm ngang", "B. Đường thẳng xiên góc", "C. Đường tròn", "D. Đường parabol"],
+                ans: 1,
+                giaiThich: "Do v = v<sub>0</sub> + a·t là hàm bậc nhất theo t nên đồ thị là đường thẳng xiên góc."
+              }
+            ]
+          },
+          {
+            id: "bai10",
+            ma: "Bài 10",
+            ten: "Sự rơi tự do",
+            congThuc: [
+              "Vận tốc khi rơi: <b>v = g·t</b>",
+              "Quãng đường rơi: <b>h = ½g·t²</b>",
+              "Vận tốc chạm đất: <b>v = √(2·g·h)</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Một vật rơi tự do không vận tốc đầu từ độ cao h với g = 10 m/s² trong 2 s. Quãng đường rơi là:",
+                opts: ["A. 10 m", "B. 20 m", "C. 40 m", "D. 5 m"],
+                ans: 1,
+                giaiThich: "h = ½ · g · t² = ½ · 10 · 2² = 20 m."
+              }
+            ]
+          },
+          {
+            id: "bai12",
+            ma: "Bài 12",
+            ten: "Chuyển động ném ngang",
+            congThuc: [
+              "Thời gian rơi: <b>t = √(2·h / g)</b>",
+              "Tầm ném xa: <b>L = v<sub>0</sub> · t = v<sub>0</sub> · √(2·h / g)</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Khi ném ngang một vật từ độ cao h (bỏ qua sức cản không khí), thời gian chạm đất phụ thuộc vào:",
+                opts: ["A. Vận tốc ban đầu v<sub>0</sub>", "B. Khối lượng vật m", "C. Độ cao h và gia tốc g", "D. Hình dạng vật"],
+                ans: 2,
+                giaiThich: "Theo công thức t = √(2h/g), thời gian chỉ phụ thuộc vào h và g."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch3",
+        ten: "Chương III — Động lực học",
+        moTa: "Tổng hợp lực, 3 định luật Newton, trọng lực, lực căng dây và ma sát.",
+        icon: "⚡",
+        mau: "#10b981",
+        bai: [
+          {
+            id: "bai13",
+            ma: "Bài 13",
+            ten: "Tổng hợp và phân tích lực. Cân bằng lực",
+            congThuc: [
+              "Quy tắc hình bình hành: <b><span class='vec'>F</span> = <span class='vec'>F</span><sub>1</sub> + <span class='vec'>F</span><sub>2</sub></b>",
+              "Độ lớn hợp lực: <b>F = √(F<sub>1</sub>² + F<sub>2</sub>² + 2F<sub>1</sub>F<sub>2</sub>cosα)</b>",
+              "Điều kiện cân bằng: <b><span class='vec'>F</span><sub>hp</sub> = 0</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Hai lực đồng quy <span class='vec'>F</span><sub>1</sub>, <span class='vec'>F</span><sub>2</sub> có độ lớn 3 N và 4 N vuông góc với nhau. Hợp lực có độ lớn là:",
+                opts: ["A. 1 N", "B. 5 N", "C. 7 N", "D. 12 N"],
+                ans: 1,
+                giaiThich: "Vì α = 90° ⇒ F = √(3² + 4²) = 5 N."
+              }
+            ]
+          },
+          {
+            id: "bai14-16",
+            ma: "Bài 14 – 16",
+            ten: "Ba định luật Newton",
+            congThuc: [
+              "Định luật II Newton: <b><span class='vec'>a</span> = <span class='vec'>F</span> / m</b> hay <b><span class='vec'>F</span> = m·<span class='vec'>a</span></b>",
+              "Định luật III Newton: <b><span class='vec'>F</span><sub>AB</sub> = −<span class='vec'>F</span><sub>BA</sub></b>"
+            ],
+            cauHoi: [
+              {
+                q: "Đại lượng nào đặc trưng cho mức quán tính của một vật?",
+                opts: ["A. Vận tốc", "B. Gia tốc", "C. Khối lượng", "D. Lực tác dụng"],
+                ans: 2,
+                giaiThich: "Khối lượng m càng lớn thì mức quán tính càng lớn."
+              }
+            ]
+          },
+          {
+            id: "bai17",
+            ma: "Bài 17",
+            ten: "Trọng lực và Lực căng dây",
+            congThuc: [
+              "Trọng lực: <b><span class='vec'>P</span> = m·<span class='vec'>g</span></b>",
+              "Vật treo đứng yên: <b><span class='vec'>T</span> + <span class='vec'>P</span> = 0 ⇒ T = P = m·g</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Một vật được treo đứng yên vào đầu dưới của một sợi dây nhẹ, không dãn. Nhận xét nào đúng về lực căng dây và trọng lực tác dụng lên vật?",
+                opts: [
+                  "A. Cùng phương, cùng chiều và cùng độ lớn",
+                  "B. Cùng phương, ngược chiều và cùng độ lớn",
+                  "C. Vuông góc với nhau",
+                  "D. Lực căng dây luôn lớn hơn trọng lực"
+                ],
+                ans: 1,
+                giaiThich: "Vật đứng yên ⇒ <span class='vec'>T</span> và <span class='vec'>P</span> cân bằng nhau (cùng phương, ngược chiều, cùng độ lớn)."
+              },
+              {
+                q: "Lực căng xuất hiện trên sợi dây nhẹ, không dãn có chiều như thế nào?",
+                opts: [
+                  "A. Hướng ra ngoài sợi dây",
+                  "B. Luôn hướng từ điểm đặt lực dọc theo dây về phía điểm treo (chống lại xu hướng bị kéo dãn)",
+                  "C. Luôn hướng thẳng đứng xuống dưới",
+                  "D. Song song với mặt phẳng nằm ngang"
+                ],
+                ans: 1,
+                giaiThich: "Lực căng dây luôn có hướng chống lại xu hướng bị kéo dãn."
+              }
+            ]
+          },
+          {
+            id: "bai18",
+            ma: "Bài 18",
+            ten: "Lực ma sát",
+            congThuc: [
+              "Lực ma sát trượt: <b>F<sub>mst</sub> = μ<sub>t</sub> · N</b>",
+              "Trên mặt ngang (không có lực xiên): <b>N = P = m·g</b>"
+            ],
+            cauHoi: [
+              {
+                q: "Độ lớn lực ma sát trượt tỉ lệ thuận với:",
+                opts: ["A. Diện tích tiếp xúc", "B. Tốc độ của vật", "C. Độ lớn áp lực N", "D. Thời gian chuyển động"],
+                ans: 2,
+                giaiThich: "F<sub>mst</sub> = μ<sub>t</sub> · N nên tỉ lệ thuận với áp lực N."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const THEME_KEY = "ontap10_aurora_theme";
+    const DONE_KEY = "ontap10_vatly_done";
+    const $ = (s) => document.querySelector(s);
+
+    let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+    let currentChapterId = null;
+    let currentLessonId = null;
+    let answersState = {}; // key: lessonId_qIdx -> chosenIdx
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      $("#theme-btn").textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    $("#theme-btn").onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    };
+
+    function allLessons() {
+      return CHAPTERS.flatMap(ch => ch.bai);
+    }
+
+    function updateXP() {
+      $("#xp-pill").textContent = `⭐ ${doneSet.size * 15} XP`;
+    }
+
+    function saveDone() {
+      localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet]));
+      updateXP();
+    }
+
+    function renderChapters() {
+      const totalLs = allLessons().length;
+      const doneCount = doneSet.size;
+      const pct = totalLs ? Math.round((doneCount / totalLs) * 100) : 0;
+
+      $("#app").innerHTML = `
+        <section class="hero">
+          <div>
+            <div class="badge">✨ Ôn tập theo 3 chương SGK</div>
+            <h1>Vật lý lớp 10</h1>
+            <p>Ấn vào từng <b>Chương</b> để mở danh sách bài học, công thức tóm tắt và các câu hỏi trắc nghiệm liên quan.</p>
+          </div>
+          <div class="progress-box">
+            <div class="progress-head">
+              <span>Tiến độ hoàn thành bài</span>
+              <span>${doneCount} / ${totalLs} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="progress-note">Hoàn thành mỗi bài học để nhận +15 XP.</div>
+          </div>
+        </section>
+
+        <section class="chapter-grid">
+          ${CHAPTERS.map((ch, idx) => {
+            const doneInCh = ch.bai.filter(b => doneSet.has(b.id)).length;
+            const totalQ = ch.bai.reduce((s, b) => s + b.cauHoi.length, 0);
+            return `
+              <button class="ch-card" style="--ch-color:${ch.mau}; animation-delay:${idx * 60}ms" data-ch="${ch.id}">
+                <div class="ch-icon">${ch.icon}</div>
+                <h2 class="ch-title">${ch.ten}</h2>
+                <p class="ch-desc">${ch.moTa}</p>
+                <div class="ch-meta">
+                  <span>${ch.bai.length} bài • ${totalQ} câu</span>
+                  <span>Đã xong ${doneInCh}/${ch.bai.length} →</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </section>
+      `;
+
+      document.querySelectorAll(".ch-card").forEach(btn => {
+        btn.onclick = () => {
+          currentChapterId = btn.dataset.ch;
+          currentLessonId = null;
+          render();
+        };
+      });
+    }
+
+    function renderLessons(ch) {
+      $("#app").innerHTML = `
+        <div class="crumb">
+          <button class="btn" id="back-ch">← Tất cả 3 chương</button>
+          <span class="pill">${ch.icon} ${ch.ten}</span>
+        </div>
+
+        <section class="lesson-grid">
+          ${ch.bai.map((b, idx) => {
+            const isDone = doneSet.has(b.id);
+            return `
+              <button class="ls-card ${isDone ? "done" : ""}" style="animation-delay:${idx * 50}ms" data-ls="${b.id}">
+                <div class="ls-top">
+                  <span class="ls-badge">${b.ma}</span>
+                  <span class="ls-status">${isDone ? "✓ Đã xong" : "Chưa xong"}</span>
+                </div>
+                <div class="ls-title">${b.ten}</div>
+                <div class="ls-meta">${b.congThuc.length} công thức • ${b.cauHoi.length} câu hỏi ôn tập</div>
+              </button>
+            `;
+          }).join("")}
+        </section>
+      `;
+
+      $("#back-ch").onclick = () => {
+        currentChapterId = null;
+        render();
+      };
+      document.querySelectorAll(".ls-card").forEach(btn => {
+        btn.onclick = () => {
+          currentLessonId = btn.dataset.ls;
+          render();
+        };
+      });
+    }
+
+    function renderLessonDetail(ch, b) {
+      const isDone = doneSet.has(b.id);
+      $("#app").innerHTML = `
+        <div class="crumb">
+          <button class="btn" id="back-ls">← ${ch.ten}</button>
+          <span class="pill">${b.ma}</span>
+        </div>
+
+        <section class="panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <h1 style="font-size:1.55rem;margin:0 0 4px;">${b.ma}: ${b.ten}</h1>
+              <div style="color:var(--text-muted);font-size:0.9rem;">Tóm tắt công thức trọng tâm & bài tập trắc nghiệm</div>
+            </div>
+            <button class="btn ${isDone ? "" : "btn-ok"}" id="toggle-done">
+              ${isDone ? "↺ Đánh dấu chưa xong" : "✓ Hoàn thành bài (+15 XP)"}
+            </button>
+          </div>
+          <div class="formula-box">
+            ${b.congThuc.map(f => `<div>• ${f}</div>`).join("")}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 style="margin:0 0 14px;font-size:1.1rem;">Câu hỏi trắc nghiệm (${b.cauHoi.length} câu)</h2>
+          ${b.cauHoi.map((item, qi) => {
+            const key = `${b.id}_${qi}`;
+            const chosen = answersState[key];
+            const answered = chosen !== undefined;
+            return `
+              <div class="q-item">
+                <div class="q-head">
+                  <span class="q-tag">Câu ${qi + 1}</span>
+                </div>
+                <div class="q-text">${item.q}</div>
+                <div class="opts">
+                  ${item.opts.map((op, oi) => {
+                    let cls = "opt";
+                    if (answered) {
+                      if (oi === item.ans) cls += " correct";
+                      else if (oi === chosen) cls += " wrong";
+                    }
+                    return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}">${op}</button>`;
+                  }).join("")}
+                </div>
+                ${answered ? `<div class="explain"><b>Giải thích:</b> ${item.giaiThich}</div>` : ""}
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+
+      $("#back-ls").onclick = () => {
+        currentLessonId = null;
+        render();
+      };
+      $("#toggle-done").onclick = () => {
+        if (doneSet.has(b.id)) doneSet.delete(b.id);
+        else doneSet.add(b.id);
+        saveDone();
+        render();
+      };
+      document.querySelectorAll(".opt").forEach(btn => {
+        btn.onclick = () => {
+          const qi = Number(btn.dataset.qi);
+          const oi = Number(btn.dataset.oi);
+          answersState[`${b.id}_${qi}`] = oi;
+          render();
+        };
+      });
+    }
+
+    function render() {
+      updateXP();
+      if (!currentChapterId) {
+        renderChapters();
+        return;
+      }
+      const ch = CHAPTERS.find(c => c.id === currentChapterId);
+      if (!ch) { currentChapterId = null; renderChapters(); return; }
+      if (!currentLessonId) {
+        renderLessons(ch);
+        return;
+      }
+      const b = ch.bai.find(x => x.id === currentLessonId);
+      if (!b) { currentLessonId = null; renderLessons(ch); return; }
+      renderLessonDetail(ch, b);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    render();
+  </script>
+</body>
+</html>
