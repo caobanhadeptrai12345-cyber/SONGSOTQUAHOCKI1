@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 Đề Luyện Ngữ Văn 12 — Hướng dẫn Cách làm & Cách viết</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ch1: #38bdf8;
+      --ch2: #818cf8;
+      --ch3: #34d399;
+      --ch4: #f472b6;
+      --warn: #f59e0b;
+      --err: #fb7185;
+      --radius: 18px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --box-bg: rgba(2, 6, 23, 0.68);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --box-bg: rgba(248, 250, 252, 0.95);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; }
+    [data-theme="light"] .orb { opacity: 0.14; }
+    .o1 { width: 400px; height: 400px; background: #38bdf8; top: -120px; left: -100px; }
+    .o2 { width: 360px; height: 360px; background: #818cf8; top: 38%; right: -100px; }
+    .o3 { width: 340px; height: 340px; background: #f472b6; bottom: -120px; left: 22%; }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 16px 14px 80px; }
+
+    .topbar {
+      position: sticky; top: 10px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .brand { font-weight: 800; font-size: 0.92rem; padding: 4px 8px; }
+    .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      text-decoration: none; font: inherit; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); background: var(--chip-bg); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--ch1); }
+    .pill.active { border-color: var(--ch1); color: var(--ch1); background: rgba(56, 189, 248, 0.16); }
+
+    .hero {
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 26px 18px; backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      color: var(--ch4); background: rgba(244, 114, 182, 0.14); border: 1px solid rgba(244, 114, 182, 0.35);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px; font-size: clamp(1.45rem, 4vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+
+    .exam-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px;
+      margin-bottom: 22px;
+    }
+    .exam-btn {
+      font: inherit; font-size: 0.84rem; font-weight: 700; text-align: left;
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 14px; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all 0.18s ease;
+    }
+    .exam-btn small { display: block; font-weight: 500; color: var(--text-muted); font-size: 0.75rem; margin-top: 2px; }
+    .exam-btn:hover { border-color: var(--ch1); transform: translateY(-1px); }
+    .exam-btn.active {
+      color: #050814; background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-color: transparent; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+    }
+    .exam-btn.active small { color: rgba(5, 8, 20, 0.8); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+      backdrop-filter: blur(16px); box-shadow: var(--shadow);
+    }
+    .sec-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 1.08rem; font-weight: 800; margin: 0 0 12px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--c, var(--ch1)); color: var(--c, var(--ch1));
+    }
+    .tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16); color: var(--ch1);
+    }
+    .tag.tv { background: rgba(245, 158, 11, 0.18); color: var(--warn); }
+    .tag.nlxh { background: rgba(52, 211, 153, 0.18); color: var(--ch3); }
+    .tag.nlvh { background: rgba(244, 114, 182, 0.18); color: var(--ch4); }
+
+    .box {
+      background: var(--box-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin: 10px 0;
+    }
+    .guide-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      font: inherit; font-size: 0.85rem; font-weight: 700;
+      color: var(--ch3); background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 10px;
+      padding: 7px 14px; cursor: pointer; margin-top: 8px;
+    }
+    .guide-toggle:hover { background: rgba(52, 211, 153, 0.22); }
+    .guide-box {
+      display: none; margin-top: 10px; padding: 14px 16px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--ch3);
+      font-size: 0.92rem;
+    }
+    .guide-box.open { display: block; }
+    .guide-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .guide-box li { margin-bottom: 6px; }
+    .q-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .q-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    footer { text-align: center; margin-top: 32px; font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a class="pill" href="../index.html" style="border-color:var(--ch1);color:var(--ch1);background:rgba(56,189,248,0.14);">← Trang chủ</a>
+        <div class="brand">📚 Ngữ văn 12 — 10 Đề Luyện</div>
+      </div>
+      <div class="nav-group">
+        <button class="pill" id="toggle-all-btn">Mở hết hướng dẫn</button>
+        <button class="pill" id="theme-btn" title="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Chuẩn cấu trúc Sở GD&ĐT Quảng Ngãi • Cuối HK I (2026–2027) • 90 phút</div>
+      <h1>10 Đề Luyện Ngữ Văn 12 & Hướng Dẫn Cách Làm, Cách Viết</h1>
+      <p>Mỗi đề gồm đủ <b>Phần I (Đọc hiểu 4,0đ — 5 câu có 1 câu Tiếng Việt)</b> và <b>Phần II (Viết 6,0đ — đoạn 150 chữ + bài 500 chữ)</b> kèm dàn ý, mẹo viết ăn điểm chi tiết.</p>
+    </section>
+
+    <div class="exam-grid" id="exam-tabs"></div>
+
+    <main id="exam-root"></main>
+
+    <footer>
+      Góc ôn tập Ngữ văn 12 — Bám sát Phụ lục 3 Sở GD&ĐT Quảng Ngãi (2026–2027)
+    </footer>
+  </div>
+
+  <script>
+    const EXAMS = [
+      {
+        id: 1,
+        name: "Đề 1: Truyện ngắn hiện đại",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Truyện ngắn hiện đại (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Một truyện ngắn hiện đại kể về nhân vật Minh — chàng sinh viên năm nhất rời quê lên phố, từng mặc cảm vì giọng nói địa phương và cách ăn mặc giản dị, nhưng nhờ một lần giúp đỡ bà cụ bán vé số trong đêm mưa mà tìm lại được sự tự tin và niềm vui kết nối.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định ngôi kể và điểm nhìn trần thuật chính trong đoạn trích.", "Nêu trực tiếp: Ngôi kể thứ ba (người kể chuyện giấu mình), điểm nhìn đặt vào nhân vật Minh (điểm nhìn hạn tri). Không diễn giải lan man."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 chi tiết thể hiện sự mặc cảm ban đầu của nhân vật Minh.", "Trích nguyên văn 2 chi tiết miêu tả hành động/tâm trạng né tránh, ngại giao tiếp của Minh trong văn bản."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định và nêu tác dụng của nghịch ngữ trong cụm từ 'sự im lặng ồn ào giữa phố đông'.", "Gọi tên: Nghịch ngữ ('im lặng' >< 'ồn ào'). Tác dụng: Gợi sự cô đơn, lạc lõng tột cùng của nhân vật giữa không gian đô thị náo nhiệt; tạo ấn tượng mạnh về mặt diễn đạt."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Chi tiết Minh giúp đỡ bà cụ bán vé số có ý nghĩa gì đối với sự chuyển biến tâm lí của nhân vật?", "Phân tích theo 2 ý: (1) Đánh dấu bước ngoặt giúp Minh vượt qua sự tự ti; (2) Khẳng định giá trị con người nằm ở lòng tốt chứ không phải vẻ bề ngoài."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Từ câu chuyện trên, anh/chị hãy rút ra 01 bài học ý nghĩa nhất về cách vượt qua sự tự ti của tuổi trẻ (trình bày 4–6 dòng).", "Cấu trúc 3 câu: Nêu bài học cụ thể → Giải thích ngắn vì sao quan trọng → Liên hệ hành động của bản thân (dám thể hiện, mở lòng sẻ chia)."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích vẻ đẹp tâm hồn nhân vật Minh trong đoạn trích trên.",
+          guide: [
+            "<b>Hình thức:</b> 1 đoạn văn duy nhất (không xuống dòng), độ dài khoảng 12–15 dòng.",
+            "<b>Mở đoạn (1–2 câu):</b> Giới thiệu nhân vật Minh và vẻ đẹp nổi bật (từ mặc cảm đến nhân hậu, bản lĩnh).",
+            "<b>Thân đoạn (8–10 câu):</b> Phân tích 2 khía cạnh: (1) Sự nhạy cảm, biết tự soi chiếu; (2) Tấm lòng ấm áp, sẵn sàng sẻ chia. Xen kẽ 1–2 câu đánh giá nghệ thuật khắc họa tâm lí qua chi tiết, điểm nhìn.",
+            "<b>Kết đoạn (1–2 câu):</b> Khẳng định giá trị nhân văn của hình tượng nhân vật."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về vấn đề: Tuổi trẻ và bản lĩnh vượt qua sự tự ti để khẳng định giá trị bản thân.",
+          guide: [
+            "<b>Mở bài:</b> Dẫn dắt từ thực tế người trẻ hay so sánh mình với người khác → Nêu vấn đề nghị luận.",
+            "<b>Giải thích:</b> Tự ti là đánh giá thấp bản thân; bản lĩnh vượt qua tự ti là dám chấp nhận điểm chưa hoàn hảo và nỗ lực phát triển.",
+            "<b>Bàn luận (Trọng tâm):</b> (1) Biểu hiện (dám thử sức, không sợ sai, biết học hỏi); (2) Ý nghĩa (mở ra cơ hội, tạo nội lực vững vàng trước áp lực đồng trang lứa).",
+            "<b>Dẫn chứng:</b> 1–2 tấm gương thực tế (vd: Nguyễn Ngọc Ký, Nick Vujicic hoặc người trẻ khởi nghiệp từ khó khăn).",
+            "<b>Phản đề:</b> Phê phán sự thụ động, thu mình hoặc tự cao ảo tưởng.",
+            "<b>Kết bài:</b> Khẳng định lại vấn đề + 2 hành động cụ thể của bản thân mỗi ngày."
+          ]
+        }
+      },
+      {
+        id: 2,
+        name: "Đề 2: Thơ trữ tình hiện đại",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Thơ trữ tình hiện đại (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Một bài thơ tự do viết về quê hương và ký ức tuổi thơ bên dòng sông, mẹ gánh nước lúc chiều tà, với hình ảnh ngọn đèn dầu soi bóng đêm khuya và nhịp thơ tha thiết.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định thể thơ và nhân vật trữ tình trong bài thơ.", "Ghi rõ: Thể thơ tự do (hoặc 5/7/8 chữ tùy văn bản); Nhân vật trữ tình là người con xa quê ('tôi' hoặc nhân vật trữ tình ẩn danh)."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Liệt kê 03 hình ảnh gợi ký ức quê hương trong khổ thơ đầu.", "Trích đúng và đủ 3 hình ảnh nguyên văn từ khổ thơ đầu (không thêm bình luận)."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Nêu tác dụng của biện pháp tu từ nói mỉa hoặc ẩn dụ/điệp ngữ được dùng trong câu thơ nổi bật.", "Công thức 3 bước: Chỉ rõ từ ngữ → Phân tích nét nghĩa gợi ra → Nêu tác dụng nghệ thuật (gợi hình, gợi cảm) & thái độ tác giả."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Hình ảnh 'ngọn đèn dầu soi bóng đêm khuya' biểu tượng cho điều gì?", "Giải thích nghĩa thực (đèn soi sáng) → Nghĩa biểu tượng (tình yêu thương âm thầm, sự tần tảo, điểm tựa tinh thần của người mẹ)."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Anh/chị có đồng tình với quan niệm 'Đi càng xa, người ta càng nhớ về cội nguồn' không? Vì sao?", "Nêu rõ: Đồng tình → 2 lí lẽ thuyết phục (cội nguồn nuôi dưỡng nhân cách; càng đi xa càng thấy giá trị nơi bình yên) → Bài học trân trọng gia đình."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích mạch cảm xúc của nhân vật trữ tình trong bài thơ trên.",
+          guide: [
+            "<b>Mở đoạn:</b> Giới thiệu tác giả, bài thơ và mạch cảm xúc chủ đạo (nhớ thương → xót xa/biết ơn → gắn bó).",
+            "<b>Thân đoạn:</b> Lần lượt bám theo sự vận động của cảm xúc qua từng khổ thơ, trích 2–3 cụm từ thơ đắt giá.",
+            "<b>Kết đoạn:</b> Đánh giá sự chân thành trong cảm xúc và cách gieo vần, ngắt nhịp linh hoạt."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Trách nhiệm của thế hệ trẻ trong việc giữ gìn bản sắc văn hóa quê hương thời hội nhập.",
+          guide: [
+            "<b>Mở bài:</b> Bối cảnh toàn cầu hóa hiện nay → Nêu trách nhiệm giữ gìn bản sắc của tuổi trẻ.",
+            "<b>Giải thích:</b> Bản sắc văn hóa gồm phong tục, ngôn ngữ, ẩm thực, nghệ thuật truyền thống, đạo lí uống nước nhớ nguồn.",
+            "<b>Bàn luận:</b> Vì sao phải giữ? (Giữ cội rễ, tạo sự khác biệt bền vững). Người trẻ làm gì? (Tìm hiểu lịch sử, quảng bá văn hóa qua mạng xã hội, du lịch xanh...).",
+            "<b>Dẫn chứng:</b> Các dự án số hóa du lịch địa phương, nghệ sĩ trẻ đưa chất liệu dân gian vào âm nhạc hiện đại (như Hoàng Thùy Linh, Phương Mỹ Chi...).",
+            "<b>Phản đề:</b> Phê phán lối sống sính ngoại mù quáng, quay lưng với truyền thống.",
+            "<b>Kết bài:</b> Kêu gọi hành động thiết thực từ những việc nhỏ nhất."
+          ]
+        }
+      },
+      {
+        id: 3,
+        name: "Đề 3: Văn bản NLXH (AI & Tuổi trẻ)",
+        short: "Đọc hiểu NLXH • Đoạn NLXH • Bài NLVH (So sánh)",
+        type: "Văn bản nghị luận xã hội",
+        passage: "Ngữ liệu giả định: Một bài nghị luận về việc Trí tuệ nhân tạo (AI) giúp con người làm việc nhanh hơn, nhưng nếu quá lệ thuộc, người trẻ sẽ dần đánh mất năng lực tư duy độc lập và cảm xúc chân thực.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định luận đề của văn bản.", "Tìm câu khái quát nhất ở đầu hoặc cuối bài nói về mối quan hệ giữa người trẻ và AI (công cụ hỗ trợ >< nguy cơ lệ thuộc)."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 bằng chứng hoặc lí lẽ tác giả dùng để cảnh báo việc lệ thuộc AI.", "Trích gọn 2 ý trực tiếp trong văn bản."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định lỗi logic (hoặc lỗi câu mơ hồ) trong một câu cho sẵn và sửa lại cho đúng.", "Gọi đúng tên lỗi (ví dụ: dùng sai quan hệ từ / hai vế mâu thuẫn / câu hiểu nhiều nghĩa) → Viết lại câu hoàn chỉnh, rõ nghĩa duy nhất."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Theo anh/chị, thái độ đúng đắn nhất của con người trước công nghệ AI là gì?", "Trình bày 2 ý: (1) Coi AI là trợ lý chứ không thay thế tư duy gốc; (2) Luôn kiểm chứng thông tin và rèn luyện năng lực sáng tạo."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Đề xuất 02 việc làm cụ thể giúp học sinh sử dụng AI thông minh trong học tập.", "Gạch 2 ý ngắn, thực tế: (1) Tự phác thảo ý trước khi hỏi AI; (2) Dùng AI để giải thích bản chất kiến thức chứ không chép nguyên xi."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLXH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) bàn về sự cần thiết của tư duy phản biện đối với người trẻ trong kỷ nguyên số.",
+          guide: [
+            "<b>Mở đoạn:</b> Khẳng định tư duy phản biện là 'tấm khiên' không thể thiếu của tuổi trẻ.",
+            "<b>Thân đoạn:</b> Giải thích ngắn (khả năng phân tích, đặt câu hỏi, không tin mù quáng) → Vai trò (tránh tin giả, tự chủ trước AI) → 1 dẫn chứng ngắn.",
+            "<b>Kết đoạn:</b> Lời nhắn nhủ: hãy tập đặt câu hỏi 'Vì sao?' mỗi ngày."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLVH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) so sánh, đánh giá vẻ đẹp thiên nhiên và tâm hồn con người trong hai đoạn thơ (đề cho sẵn 2 đoạn thơ viết về mùa thu hoặc quê hương).",
+          guide: [
+            "<b>Mở bài:</b> Giới thiệu 2 tác giả, 2 đoạn thơ → Nêu mục đích so sánh (nét tương đồng và khác biệt).",
+            "<b>Khái quát chung:</b> Vài dòng về hoàn cảnh/đề tài chung của 2 đoạn thơ.",
+            "<b>Điểm tương đồng:</b> Cùng yêu thiên nhiên, quê hương; cùng dùng những hình ảnh gợi cảm xúc lắng đọng.",
+            "<b>Điểm khác biệt (Trọng tâm):</b> So sánh về (1) Góc nhìn & tâm thế nhân vật trữ tình; (2) Hình ảnh, màu sắc, đường nét; (3) Thể thơ, nhịp điệu và biện pháp tu từ.",
+            "<b>Lí giải & Đánh giá:</b> Khác biệt do phong cách sáng tác, hoàn cảnh ra đời mỗi tác phẩm → Cả hai đều làm giàu kho tàng thơ ca.",
+            "<b>Kết bài:</b> Khẳng định sức sống lâu bền của hai đoạn thơ."
+          ]
+        }
+      },
+      {
+        id: 4,
+        name: "Đề 4: Truyện truyền kì",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Truyện truyền kì (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Một đoạn trích truyện truyền kì trung đại có sự đan xen giữa đời thực và cõi mộng/thần tiên, trong đó tác giả có sử dụng điển cố để ca ngợi khí tiết thanh cao của người trí thức.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Chỉ ra 02 yếu tố kì ảo xuất hiện trong đoạn trích.", "Trích đúng các chi tiết vượt khỏi quy luật tự nhiên (gặp gỡ thần linh, phép biến hóa, cõi âm/cõi tiên...)."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Xác định lời người kể chuyện và lời nhân vật trong một đoạn đối thoại ngắn.", "Phân tách rõ phần dẫn chuyện (ngoài ngoặc kép) và lời nói trực tiếp (trong ngoặc kép/sau gạch đầu dòng)."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định điển cố được sử dụng trong câu văn và nêu tác dụng của điển cố đó.", "Giải thích ngắn gốc tích điển cố → Tác dụng: Làm lời văn hàm súc, trang trọng, giàu sức gợi liên tưởng và chiều sâu văn hóa."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Yếu tố kì ảo trong đoạn trích có vai trò gì đối với việc thể hiện chủ đề?", "Nêu 2 vai trò: (1) Tạo sức hấp dẫn, màu sắc huyền ảo; (2) Gửi gắm ước mơ công lí, ca ngợi người lương thiện/tiết nghĩa."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Thông điệp về lối sống thanh cao, ngay thẳng trong truyện có còn ý nghĩa hôm nay không? Vì sao?", "Khẳng định: Vẫn nguyên giá trị → Giải thích vì xã hội hiện đại vẫn cần sự trung thực, lòng tự trọng và bản lĩnh trước cám dỗ."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích vai trò của yếu tố kì ảo trong đoạn trích truyện truyền kì trên.",
+          guide: [
+            "<b>Mở đoạn:</b> Khẳng định yếu tố kì ảo là đặc trưng cốt lõi tạo nên sức hấp dẫn của truyện truyền kì.",
+            "<b>Thân đoạn:</b> Nêu cụ thể yếu tố kì ảo trong đoạn trích → Phân tích tác dụng với cốt truyện, nhân vật và thông điệp tư tưởng của tác giả.",
+            "<b>Kết đoạn:</b> Khẳng định giá trị thẩm mĩ: 'mượn chuyện kì ảo để nói chuyện đời thực'."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Giá trị của sự trung thực và lòng tự trọng đối với người trẻ hiện nay.",
+          guide: [
+            "<b>Mở bài:</b> Dẫn dắt ngắn về những áp lực thành tích, ảo ảnh mạng xã hội → Nêu vai trò của trung thực và lòng tự trọng.",
+            "<b>Giải thích:</b> Trung thực là sống thật, không gian dối; tự trọng là biết giữ gìn nhân cách, không làm điều hổ thẹn.",
+            "<b>Bàn luận:</b> Vì sao quan trọng? (Tạo niềm tin bền vững, giúp thanh thản tâm hồn, là nền tảng của thành công lâu dài).",
+            "<b>Dẫn chứng:</b> Tấm gương học sinh trả lại của rơi hoặc người nổi tiếng dám thẳng thắn nhận lỗi và sửa sai.",
+            "<b>Phản đề:</b> Phê phán bệnh thành tích, gian lận trong thi cử, 'sống ảo' phông bạt.",
+            "<b>Kết bài:</b> Bài học: Trung thực từ những việc nhỏ nhất (như bài kiểm tra, lời hứa)."
+          ]
+        }
+      },
+      {
+        id: 5,
+        name: "Đề 5: Tiểu thuyết hiện đại",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Tiểu thuyết hiện đại (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Một đoạn trích tiểu thuyết hiện đại miêu tả cuộc đối thoại căng thẳng giữa hai thế hệ (cha và con) về lựa chọn nghề nghiệp, với giọng điệu nửa đùa nửa thật, pha chút nói mỉa sắc sảo.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định xung đột chính trong đoạn trích.", "Nêu trực tiếp sự bất đồng quan điểm (giữa người cha thực tế/an toàn và người con khao khát đam mê)."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 từ ngữ/câu nói thể hiện thái độ kiên quyết của người con.", "Trích nguyên văn câu thoại/hành động."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định biện pháp nói mỉa trong lời thoại và nêu hiệu quả biểu đạt.", "Gọi tên: Nói mỉa (khen giả để chê/bộc lộ sự bất mãn). Tác dụng: Tạo giọng điệu châm biếm sâu cay, làm nổi bật sự trái ngược trong tư duy."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Nhận xét về cách tác giả xây dựng tâm lí nhân vật người cha qua đoạn trích.", "Người cha tuy bảo thủ/gay gắt nhưng sâu xa vẫn xuất phát từ nỗi lo lắng cho tương lai của con."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Theo anh/chị, khi xảy ra bất đồng với cha mẹ về chọn nghề, người trẻ nên ứng xử như thế nào?", "Nêu 2 bước cụ thể: (1) Bình tĩnh lắng nghe để hiểu nỗi lo của cha mẹ; (2) Chứng minh năng lực và kế hoạch nghiêm túc của bản thân."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích nghệ thuật xây dựng tình huống đối thoại trong đoạn trích.",
+          guide: [
+            "<b>Mở đoạn:</b> Tình huống đối thoại giữa hai thế hệ là 'đòn bẩy' bộc lộ rõ tính cách nhân vật.",
+            "<b>Thân đoạn:</b> Phân tích nhịp điệu đối thoại, giọng điệu (trầm lắng/gay gắt/nói mỉa) và cách tác giả lồng ghép nội tâm.",
+            "<b>Kết đoạn:</b> Khẳng định tài năng miêu tả đời sống chân thực của tác giả."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Tuổi trẻ và quyền được lựa chọn, chịu trách nhiệm với ước mơ của mình.",
+          guide: [
+            "<b>Mở bài:</b> Dẫn dắt về ngưỡng cửa trưởng thành → Nêu vấn đề dám chọn và dám chịu trách nhiệm.",
+            "<b>Giải thích:</b> Chọn ước mơ là xác định con đường phù hợp năng lực; chịu trách nhiệm là không đổ lỗi khi vấp ngã.",
+            "<b>Bàn luận:</b> Ý nghĩa (sống trọn vẹn, phát huy tối đa đam mê, trưởng thành từ trải nghiệm).",
+            "<b>Dẫn chứng:</b> Những người trẻ kiên trì theo đuổi ngành nghề mới/khó và gặt hái thành công.",
+            "<b>Phản đề:</b> Phân biệt dám theo đuổi ước mơ với sự bồng bột, vô trách nhiệm, thiếu thực tế.",
+            "<b>Kết bài:</b> Tự tin lắng nghe bản thân nhưng vẫn biết tiếp thu góp ý xây dựng."
+          ]
+        }
+      },
+      {
+        id: 6,
+        name: "Đề 6: Văn bản NLVH",
+        short: "Đọc hiểu NLVH • Đoạn NLVH • Bài NLXH",
+        type: "Văn bản nghị luận văn học",
+        passage: "Ngữ liệu giả định: Một đoạn nghị luận bàn về sứ mệnh của nhà văn: 'Văn học không phải là thứ trang sức hào nhoáng để giải trí nhất thời, mà là ngọn đèn soi vào những góc khuất của tâm hồn và đánh thức lòng trắc ẩn.'",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định luận đề của đoạn trích.", "Nêu thẳng: Vai trò/sứ mệnh chân chính của văn học đối với tâm hồn con người."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 thao tác lập luận được sử dụng trong đoạn trích.", "Thường là: Giải thích, bình luận, bác bỏ (hoặc so sánh, chứng minh)."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định phép liên kết câu chính và nêu tác dụng liên kết.", "Chỉ rõ phép lặp / phép nối / phép thế + từ ngữ liên kết → Tác dụng: Giúp mạch lập luận chặt chẽ, liền mạch."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Em hiểu thế nào về hình ảnh 'ngọn đèn soi vào những góc khuất của tâm hồn'?", "Văn học giúp con người tự nhìn lại chính mình, thấu hiểu nỗi đau, ước mơ thầm kín của bản thân và đồng loại."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Kể tên 01 tác phẩm văn học từng làm thay đổi cách nhìn của anh/chị về cuộc sống và giải thích ngắn gọn.", "Nêu đúng tên tác phẩm + tác giả → Nêu 1 bài học cụ thể về tình người/cuộc sống mà tác phẩm mang lại."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) bàn về nhận định: 'Văn học đánh thức lòng trắc ẩn nơi con người'.",
+          guide: [
+            "<b>Mở đoạn:</b> Khẳng định giá trị nhân đạo cốt lõi của văn học.",
+            "<b>Thân đoạn:</b> Lí giải vì sao văn học làm được điều đó (đi sâu vào số phận, cảm xúc) → Đưa 1 dẫn chứng tác phẩm tiêu biểu (vd: Chí Phèo, Vợ nhặt, Tắt đèn...).",
+            "<b>Kết đoạn:</b> Khẳng định đọc văn là học cách yêu thương."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Lòng trắc ẩn và sự tử tế trong đời sống hiện đại.",
+          guide: [
+            "<b>Mở bài:</b> Cuộc sống gấp gáp dễ khiến con người vô cảm → Nêu tầm quan trọng của lòng trắc ẩn.",
+            "<b>Giải thích:</b> Lòng trắc ẩn là sự rung động, thương cảm trước nỗi đau của người khác và mong muốn sẻ chia.",
+            "<b>Bàn luận:</b> Biểu hiện (giúp đỡ đúng lúc, lắng nghe, không phán xét) → Ý nghĩa (sưởi ấm xã hội, lan tỏa năng lượng tích cực).",
+            "<b>Dẫn chứng:</b> Các quỹ thiện nguyện, chương trình tiếp sức mùa thi, hành động cứu người trong lũ lụt.",
+            "<b>Phản đề:</b> Phê phán lối sống thờ ơ, vô cảm hoặc làm từ thiện chỉ để quay clip câu view.",
+            "<b>Kết bài:</b> Bắt đầu sự tử tế từ những cử chỉ nhỏ hàng ngày."
+          ]
+        }
+      },
+      {
+        id: 7,
+        name: "Đề 7: Văn bản NLXH (Áp lực đồng trang lứa)",
+        short: "Đọc hiểu NLXH • Đoạn NLXH • Bài NLVH (So sánh)",
+        type: "Văn bản nghị luận xã hội",
+        passage: "Ngữ liệu giả định: Một bài viết bàn về 'áp lực đồng trang lứa' (peer pressure) — con dao hai lưỡi: nếu biết chuyển hóa sẽ thành động lực tiến bộ, nếu để nó chi phối sẽ sinh ra lo âu và ghen tị.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Theo văn bản, 'áp lực đồng trang lứa' là gì?", "Trích đúng định nghĩa trong đoạn 1."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Nêu 02 mặt tích cực và tiêu cực mà tác giả đề cập.", "Chia rõ 2 gạch đầu dòng: Tích cực (...) / Tiêu cực (...)."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định câu mơ hồ / lỗi logic và sửa lại cho rõ nghĩa.", "Chỉ rõ từ/cấu trúc gây hiểu lầm → Viết lại thành câu chuẩn xác."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Vì sao mạng xã hội lại khiến áp lực đồng trang lứa trở nên nặng nề hơn?", "Vì người ta thường chỉ đăng khoảnh khắc hào nhoáng nhất, khiến người xem dễ so sánh 'hậu trường' của mình với 'sân khấu' của người khác."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Đề xuất 02 cách giúp bản thân giữ tâm thế bình tĩnh khi bạn bè xung quanh thành công sớm hơn.", "Nêu 2 giải pháp thực tế: (1) Tập trung vào tiến bộ của bản thân hôm nay so với hôm qua; (2) Chúc mừng và học hỏi cách làm thay vì ghen tị."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLXH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) bàn về cách biến áp lực thành động lực của tuổi trẻ.",
+          guide: [
+            "<b>Mở đoạn:</b> Áp lực là điều tất yếu trên hành trình trưởng thành.",
+            "<b>Thân đoạn:</b> Nêu 2 cách chuyển hóa (chia nhỏ mục tiêu, nhìn nhận tích cực) + 1 câu liên hệ ngắn.",
+            "<b>Kết đoạn:</b> 'Không có áp lực, không có kim cương' — miễn là biết quản lí cảm xúc."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLVH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) so sánh, đánh giá hình tượng người phụ nữ / nhân vật nghèo khổ trong hai đoạn trích truyện ngắn.",
+          guide: [
+            "<b>Mở bài:</b> Giới thiệu 2 tác giả, 2 đoạn trích truyện → Nêu yêu cầu so sánh hình tượng nhân vật.",
+            "<b>Khái quát chung:</b> Vài nét về hoàn cảnh ra đời, đề tài chung.",
+            "<b>Điểm tương đồng:</b> Cùng có số phận éo le, chịu nhiều thiệt thòi nhưng ẩn sâu vẻ đẹp nhân hậu, giàu đức hi sinh/khát vọng sống.",
+            "<b>Điểm khác biệt (Trọng tâm):</b> (1) Bối cảnh xã hội & số phận cụ thể; (2) Thái độ/hành động phản kháng hay cam chịu; (3) Nghệ thuật xây dựng tình huống, điểm nhìn, giọng điệu trần thuật.",
+            "<b>Lí giải & Đánh giá:</b> Do giai đoạn lịch sử khác nhau và phong cách riêng mỗi nhà văn.",
+            "<b>Kết bài:</b> Khẳng định giá trị nhân đạo sâu sắc của cả hai tác phẩm."
+          ]
+        }
+      },
+      {
+        id: 8,
+        name: "Đề 8: Truyện ngắn (Gia đình)",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Truyện ngắn hiện đại (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Câu chuyện nhỏ về bữa cơm tối hiếm hoi của gia đình, nơi ai cũng cắm mặt vào điện thoại cho đến khi mất điện, cả nhà mới thực sự nhìn thấy nhau và trò chuyện.",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định nhân vật trung tâm và bối cảnh không gian của câu chuyện.", "Nêu rõ không gian (phòng ăn/bữa cơm gia đình) và các nhân vật."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Sự việc nào làm thay đổi bầu không khí lạnh lẽo trong bữa cơm?", "Trích đúng chi tiết 'mất điện'."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định và nêu tác dụng của biện pháp tương phản (hoặc nghịch ngữ 'kết nối mà xa cách').", "Làm nổi bật nghịch lí của đời sống công nghệ: gần nhau về khoảng cách vật lí nhưng xa cách về tâm hồn."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Em hiểu gì về ý nghĩa nhan đề câu chuyện (nếu là 'Khi ánh đèn tắt')?", "Chỉ khi những thiết bị gây xao nhãng tạm ngừng, ánh sáng của tình thân và sự kết nối thật sự mới bừng sáng."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Đề xuất 01 thói quen nhỏ trong gia đình bạn để mọi người gắn kết hơn mỗi ngày.", "Ví dụ: Quy định 'không điện thoại' trong 30 phút ăn cơm tối cùng nhau."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích ý nghĩa chi tiết 'mất điện' trong truyện ngắn trên.",
+          guide: [
+            "<b>Mở đoạn:</b> Giới thiệu chi tiết 'mất điện' là chi tiết đắt giá tạo bước ngoặt của truyện.",
+            "<b>Thân đoạn:</b> So sánh không khí trước và sau khi mất điện → Nhấn mạnh thông điệp về sự hiện diện trọn vẹn.",
+            "<b>Kết đoạn:</b> Khẳng định nét duyên dáng, sâu sắc trong cách chọn chi tiết đời thường của nhà văn."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Kết nối ảo và kết nối thật của người trẻ trong thời đại smartphone.",
+          guide: [
+            "<b>Mở bài:</b> Sự phát triển của mạng xã hội mang lại kết nối nhanh nhưng đôi khi làm con người cô đơn hơn.",
+            "<b>Giải thích:</b> Kết nối ảo (qua màn hình, lượt thích); kết nối thật (gặp gỡ, lắng nghe, sẻ chia trực tiếp).",
+            "<b>Bàn luận:</b> Lợi ích của mạng xã hội nhưng không thể thay thế cái nắm tay, ánh mắt, bữa cơm gia đình.",
+            "<b>Dẫn chứng:</b> Hiện tượng người trẻ ngồi quán cà phê cùng nhau nhưng mỗi người ôm một điện thoại.",
+            "<b>Phản đề:</b> Không cực đoan bài xích công nghệ, cần biết cân bằng.",
+            "<b>Kết bài:</b> Đặt điện thoại xuống đúng lúc để trân trọng những người ngay bên cạnh."
+          ]
+        }
+      },
+      {
+        id: 9,
+        name: "Đề 9: Văn bản NLXH (Tự học & Kỷ luật)",
+        short: "Đọc hiểu NLXH • Đoạn NLXH • Bài NLVH (So sánh)",
+        type: "Văn bản nghị luận xã hội",
+        passage: "Ngữ liệu giả định: Đoạn nghị luận khẳng định: 'Cảm hứng chỉ giúp ta bắt đầu, nhưng chính kỷ luật tự giác mới giúp ta đi đến đích cuối cùng.'",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định câu văn mang luận điểm chính của đoạn trích.", "Trích đúng câu khẳng định vai trò của cảm hứng vs kỷ luật."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 biểu hiện của kỷ luật tự giác được nhắc tới.", "Trích nguyên văn 2 cụm từ trong bài."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định và nêu tác dụng của phép điệp cấu trúc (hoặc phép đối lập).", "Nhấn mạnh vai trò bổ trợ/quyết định của kỷ luật, tạo nhịp điệu dứt khoát, thuyết phục."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Vì sao cảm hứng không đủ để giúp con người thành công lâu dài?", "Vì cảm hứng mang tính nhất thời, phụ thuộc cảm xúc; khi gặp khó khăn, chán nản, cảm hứng dễ biến mất."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Chia sẻ 01 kinh nghiệm rèn luyện tính kỷ luật của bản thân em (4–6 dòng).", "Ví dụ: Quy tắc học theo khung giờ cố định / Pomodoro / hoàn thành việc khó nhất trước tiên."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLXH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) bàn về sức mạnh của sự kiên trì và kỷ luật đối với học sinh lớp 12.",
+          guide: [
+            "<b>Mở đoạn:</b> Năm cuối cấp là giai đoạn nước rút đòi hỏi tính kỷ luật cao nhất.",
+            "<b>Thân đoạn:</b> Nêu lợi ích (lập kế hoạch rõ ràng, không nước đến chân mới nhảy, giữ tâm lí ổn định) → Liên hệ thực tế ôn thi.",
+            "<b>Kết đoạn:</b> Kỷ luật hôm nay tạo nên tự do ngày mai."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLVH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) so sánh, đánh giá quan niệm về tuổi trẻ / khát vọng cống hiến trong hai bài thơ hoặc hai đoạn thơ hiện đại.",
+          guide: [
+            "<b>Mở bài:</b> Giới thiệu 2 tác giả, 2 đoạn thơ và vấn đề so sánh (khát vọng tuổi trẻ).",
+            "<b>Khái quát chung:</b> Hoàn cảnh ra đời mỗi bài thơ.",
+            "<b>Điểm tương đồng:</b> Cùng rực cháy nhiệt huyết, muốn cống hiến, khẳng định ý nghĩa sự sống.",
+            "<b>Điểm khác biệt (Trọng tâm):</b> (1) Lí tưởng gắn với thời đại riêng (thời chiến vs thời bình); (2) Hình ảnh biểu tượng, giọng điệu (hào hùng, trang trọng vs trẻ trung, gần gũi).",
+            "<b>Lí giải & Đánh giá:</b> Sự tiếp nối của những thế hệ trẻ Việt Nam.",
+            "<b>Kết bài:</b> Khẳng định giá trị truyền lửa của hai tác phẩm."
+          ]
+        }
+      },
+      {
+        id: 10,
+        name: "Đề 10: Tổng hợp (Thơ & Tuổi trẻ)",
+        short: "Đọc hiểu VH • Đoạn NLVH • Bài NLXH",
+        type: "Thơ hiện đại (ngoài SGK)",
+        passage: "Ngữ liệu giả định: Một bài thơ viết về hành trình trưởng thành với thông điệp: 'Đừng sợ những cơn mưa rào bất chợt, vì sau cơn mưa cây mới vươn cao và bầu trời mới trong xanh.'",
+        reading: [
+          ["Câu 1 (0,75đ – Nhận biết)", "Xác định thể thơ và cách gieo vần của đoạn trích.", "Nêu chính xác số chữ mỗi dòng/thể thơ và cặp từ bắt vần."],
+          ["Câu 2 (0,75đ – Nhận biết)", "Chỉ ra 02 hình ảnh thiên nhiên mang ý nghĩa ẩn dụ cho thử thách và thành quả.", "Thử thách: 'cơn mưa rào'; Thành quả: 'cây vươn cao', 'bầu trời trong xanh'."],
+          ["Câu 3 (0,75đ – Thông hiểu | Tiếng Việt)", "Xác định biện pháp ẩn dụ (hoặc nói mỉa / nghịch ngữ) và nêu tác dụng.", "Tạo hình ảnh sinh động, giúp thông điệp triết lí trở nên gần gũi, dễ chạm đến cảm xúc người đọc."],
+          ["Câu 4 (0,75đ – Thông hiểu)", "Nhận xét về giọng điệu chủ đạo của bài thơ.", "Giọng điệu tâm tình, thiết tha nhưng mạnh mẽ, giàu niềm tin và lạc quan."],
+          ["Câu 5 (1,0đ – Vận dụng)", "Một lời khuyên em muốn gửi đến chính mình trước kỳ thi cuối kỳ I / THPT?", "Viết 4–5 dòng chân thành, thể hiện sự tự tin, bình tĩnh và quyết tâm."]
+        ],
+        w1: {
+          tag: "Đoạn văn NLVH (~150 chữ – 2,0đ)",
+          prompt: "Viết đoạn văn (khoảng 150 chữ) phân tích vẻ đẹp của niềm lạc quan được thể hiện trong bài thơ.",
+          guide: [
+            "<b>Mở đoạn:</b> Bài thơ gửi gắm nguồn năng lượng lạc quan sâu sắc.",
+            "<b>Thân đoạn:</b> Phân tích các hình ảnh ẩn dụ ('cơn mưa rào' - 'bầu trời xanh'), kết hợp giọng điệu khích lệ.",
+            "<b>Kết đoạn:</b> Khẳng định giá trị nâng đỡ tinh thần của thi ca."
+          ]
+        },
+        w2: {
+          tag: "Bài văn NLXH (~500 chữ – 4,0đ)",
+          prompt: "Viết bài văn (khoảng 500 chữ) bàn về: Sống chậm lại để cảm nhận hay sống vội vàng để chinh phục?",
+          guide: [
+            "<b>Mở bài:</b> Hai xu hướng sống song hành trong xã hội hiện đại → Nêu quan điểm cân bằng.",
+            "<b>Giải thích:</b> Sống nhanh/chinh phục (năng động, nắm bắt cơ hội); sống chậm (suy ngẫm, biết ơn, giữ chiều sâu tâm hồn).",
+            "<b>Bàn luận:</b> Không chọn cực đoan một bên. Tuổi trẻ cần tốc độ khi hành động, học hỏi nhưng cần sự chậm rãi để hiểu mình và yêu thương.",
+            "<b>Dẫn chứng:</b> Những người thành công vừa làm việc hiệu suất cao vừa duy trì thói quen đọc sách, thiền hoặc du lịch trải nghiệm.",
+            "<b>Phản đề:</b> Tránh sống vội đến vô cảm hoặc sống chậm thành trì trệ, lười biếng.",
+            "<b>Kết bài:</b> Chốt lại thông điệp: Sống trọn vẹn từng khoảnh khắc."
+          ]
+        }
+      }
+    ];
+
+    const tabsEl = document.getElementById("exam-tabs");
+    const rootEl = document.getElementById("exam-root");
+    let currentIdx = 0;
+
+    function renderExam(idx) {
+      currentIdx = idx;
+      document.querySelectorAll(".exam-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+      const ex = EXAMS[idx];
+
+      let readingHtml = ex.reading.map(([label, q, tip], i) => `
+        <div class="q-item">
+          <div><span class="tag ${label.includes('Tiếng Việt') ? 'tv' : ''}">${label}</span></div>
+          <p style="margin:6px 0 4px;"><b>${q}</b></p>
+          <button class="guide-toggle" onclick="toggleGuide('r-${idx}-${i}')">💡 Xem cách làm</button>
+          <div class="guide-box" id="r-${idx}-${i}">${tip}</div>
+        </div>
+      `).join("");
+
+      let w1Guide = ex.w1.guide.map(g => `<li>${g}</li>`).join("");
+      let w2Guide = ex.w2.guide.map(g => `<li>${g}</li>`).join("");
+
+      rootEl.innerHTML = `
+        <div class="card">
+          <h2 class="sec-title" style="--c:#38bdf8;">
+            <span>📄 ${ex.name}</span>
+            <span class="tag">${ex.type}</span>
+          </h2>
+          <div class="box">
+            <b>Ngữ liệu đọc hiểu:</b> ${ex.passage}
+          </div>
+          <h3 style="margin:16px 0 10px;font-size:1rem;color:#38bdf8;">Phần I: Đọc hiểu văn bản (4,0 điểm)</h3>
+          ${readingHtml}
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title" style="--c:#34d399;">
+            <span>✍️ Phần II — Câu 1: ${ex.w1.tag}</span>
+            <span class="tag ${ex.w1.tag.includes('NLXH') ? 'nlxh' : 'nlvh'}">2,0 điểm</span>
+          </h2>
+          <p style="margin:0 0 8px;"><b>Đề bài:</b> ${ex.w1.prompt}</p>
+          <button class="guide-toggle" onclick="toggleGuide('w1-${idx}')">📝 Xem cách viết đoạn văn</button>
+          <div class="guide-box" id="w1-${idx}">
+            <ul>${w1Guide}</ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="sec-title" style="--c:#f472b6;">
+            <span>🏆 Phần II — Câu 2: ${ex.w2.tag}</span>
+            <span class="tag ${ex.w2.tag.includes('NLXH') ? 'nlxh' : 'nlvh'}">4,0 điểm</span>
+          </h2>
+          <p style="margin:0 0 8px;"><b>Đề bài:</b> ${ex.w2.prompt}</p>
+          <button class="guide-toggle" onclick="toggleGuide('w2-${idx}')">🗺️ Xem dàn ý & cách viết bài văn</button>
+          <div class="guide-box" id="w2-${idx}">
+            <ul>${w2Guide}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleGuide(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("open");
+    }
+
+    EXAMS.forEach((ex, i) => {
+      const btn = document.createElement("button");
+      btn.className = "exam-btn" + (i === 0 ? " active" : "");
+      btn.innerHTML = `${ex.name}<small>${ex.short}</small>`;
+      btn.onclick = () => renderExam(i);
+      tabsEl.appendChild(btn);
+    });
+
+    let allOpen = false;
+    document.getElementById("toggle-all-btn").onclick = () => {
+      allOpen = !allOpen;
+      document.querySelectorAll(".guide-box").forEach(el => el.classList.toggle("open", allOpen));
+      document.getElementById("toggle-all-btn").textContent = allOpen ? "Đóng hướng dẫn" : "Mở hết hướng dẫn";
+    };
+
+    const themeBtn = document.getElementById("theme-btn");
+    const tKey = "ontap10_aurora_theme";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(tKey, t);
+      themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem(tKey) || "dark");
+    themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+
+    renderExam(0);
+  </script>
+</body>
+</html>
