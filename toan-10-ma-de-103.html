@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra Học kỳ I — Toán 10 (Mã đề 103)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ch1: #38bdf8;
+      --ch2: #818cf8;
+      --ch3: #34d399;
+      --ch4: #f472b6;
+      --warn: #f59e0b;
+      --err: #fb7185;
+      --radius: 18px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.74);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --box-bg: rgba(2, 6, 23, 0.62);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --box-bg: rgba(248, 250, 252, 0.95);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; }
+    [data-theme="light"] .orb { opacity: 0.15; }
+    .o1 { width: 380px; height: 380px; background: #38bdf8; top: -120px; left: -100px; }
+    .o2 { width: 340px; height: 340px; background: #6366f1; top: 35%; right: -100px; }
+    .o3 { width: 320px; height: 320px; background: #10b981; bottom: -120px; left: 20%; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 96px; }
+
+    .topbar {
+      position: sticky; top: 10px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .brand { font-weight: 800; font-size: 0.92rem; padding: 4px 8px; }
+    .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      text-decoration: none; font: inherit; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); background: var(--chip-bg); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--ch1); }
+    .timer-pill { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .score-pill { color: var(--ch3); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.12); display: none; }
+
+    .hero {
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px 18px; backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      color: var(--ch1); background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+    .section-head {
+      margin: 28px 0 14px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--sec-color, var(--ch1));
+      color: var(--sec-color, var(--ch1));
+      font-size: 1.2rem; font-weight: 800;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      backdrop-filter: blur(16px); box-shadow: var(--shadow);
+    }
+
+    .q-text { font-weight: 700; margin-bottom: 12px; font-size: 0.97rem; }
+    .q-tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; margin-right: 6px;
+      background: rgba(56, 189, 248, 0.16); color: var(--ch1);
+    }
+
+    .vec { display: inline-block; position: relative; font-style: italic; line-height: 1.05; padding-top: 0.24em; margin: 0 0.05em; }
+    .vec::before { content: ""; position: absolute; top: 0.05em; left: 0; right: 0; height: 1.3px; background: currentColor; }
+    .vec::after { content: ""; position: absolute; top: -0.09em; right: -0.02em; width: 0.28em; height: 0.28em; border-top: 1.3px solid currentColor; border-right: 1.3px solid currentColor; transform: rotate(45deg); }
+    sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.45em; } sub { bottom: -0.22em; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.88em; line-height: 1.1; margin: 0 2px; }
+    .frac span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 3px; }
+    .frac span:last-child { padding: 0 3px; }
+
+    .opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .opt-btn {
+      text-align: left; font: inherit; font-size: 0.92rem; color: var(--text);
+      background: var(--box-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; cursor: pointer; transition: border-color 0.18s, background 0.18s;
+    }
+    .opt-btn:hover { border-color: var(--ch1); }
+    .opt-btn.selected { border-color: var(--ch1); background: rgba(56, 189, 248, 0.18); }
+    .opt-btn.correct { border-color: var(--ch3); background: rgba(52, 211, 153, 0.18); }
+    .opt-btn.wrong { border-color: var(--err); background: rgba(251, 113, 133, 0.18); }
+
+    table.data-tbl {
+      width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 0.86rem;
+      background: var(--box-bg); border-radius: 10px; overflow: hidden;
+    }
+    table.data-tbl th, table.data-tbl td {
+      border: 1px solid var(--border); padding: 6px 8px; text-align: center;
+    }
+    table.data-tbl th { background: var(--chip-bg); font-weight: 700; }
+    .tbl-scroll { overflow-x: auto; }
+
+    .tf-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--box-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 0.92rem;
+    }
+    .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .tf-btn {
+      font: inherit; font-size: 0.82rem; font-weight: 700; padding: 5px 12px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--chip-bg);
+      color: var(--text); cursor: pointer;
+    }
+    .tf-btn.selected { border-color: var(--ch1); background: rgba(56, 189, 248, 0.22); }
+    .tf-btn.correct { border-color: var(--ch3); background: rgba(52, 211, 153, 0.24); }
+    .tf-btn.wrong { border-color: var(--err); background: rgba(251, 113, 133, 0.24); }
+
+    .short-in, .essay-in {
+      width: 100%; font: inherit; font-size: 0.94rem; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--box-bg); color: var(--text); margin-top: 6px;
+    }
+    .short-in { max-width: 240px; }
+    .essay-in { min-height: 92px; resize: vertical; line-height: 1.5; }
+
+    .fb {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem;
+      background: var(--box-bg); border-left: 3px solid var(--ch1);
+    }
+    .fb.show { display: block; }
+    .fb.ok { border-left-color: var(--ch3); }
+    .fb.no { border-left-color: var(--err); }
+    .fb.mid { border-left-color: var(--warn); }
+
+    .submit-bar {
+      margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-primary {
+      font: inherit; font-size: 1rem; font-weight: 800; color: #050814;
+      background: linear-gradient(135deg, #38bdf8, #34d399); border: 0;
+      padding: 14px 28px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      font: inherit; font-size: 0.95rem; font-weight: 700; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 14px 22px; border-radius: 999px; cursor: pointer;
+    }
+
+    .result-card {
+      display: none; margin-top: 20px; text-align: center;
+      background: var(--surface); border: 2px solid var(--ch3);
+      border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .result-card.show { display: block; }
+    .big-score { font-size: 2.6rem; font-weight: 800; color: var(--ch3); margin: 6px 0; }
+    .breakdown { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; font-size: 0.88rem; }
+    .bd-chip { background: var(--box-bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+
+    footer { text-align: center; margin-top: 32px; font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">📐 Toán 10 — Mã đề 103</div>
+      <div class="nav-group">
+        <a class="pill" href="#p1">Phần I</a>
+        <a class="pill" href="#p2">Phần II</a>
+        <a class="pill" href="#p3">Phần III</a>
+        <a class="pill" href="#p4">Phần IV</a>
+        <span class="pill timer-pill" id="timer">⏱ 90:00</span>
+        <span class="pill score-pill" id="top-score">0 / 10</span>
+        <button class="pill" id="theme-btn" title="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge">THPT Linh Trung • Kiểm tra Học kỳ I (2026–2027) • 90 phút • 10,0 điểm</div>
+      <h1>Đề kiểm tra Học kỳ I — Toán 10 (Mã đề 103)</h1>
+      <p>Đầy đủ 4 phần (Trắc nghiệm, Đúng/Sai, Trả lời ngắn, Tự luận). Làm xong bấm <b>Nộp bài &amp; Chấm điểm</b> để tự động chấm trọn cả <b>Trả lời ngắn &amp; Tự luận</b>.</p>
+    </section>
+
+    <!-- PHẦN I -->
+    <h2 class="section-head" id="p1" style="--sec-color: var(--ch1);">PHẦN I. Trắc nghiệm nhiều lựa chọn (3,0 điểm — 12 câu)</h2>
+    <div id="list-p1"></div>
+
+    <!-- PHẦN II -->
+    <h2 class="section-head" id="p2" style="--sec-color: var(--ch2);">PHẦN II. Trắc nghiệm đúng sai (2,0 điểm — 2 câu)</h2>
+    <div id="list-p2"></div>
+
+    <!-- PHẦN III -->
+    <h2 class="section-head" id="p3" style="--sec-color: var(--ch3);">PHẦN III. Trắc nghiệm trả lời ngắn (2,0 điểm — 4 câu)</h2>
+    <div id="list-p3"></div>
+
+    <!-- PHẦN IV -->
+    <h2 class="section-head" id="p4" style="--sec-color: var(--ch4);">PHẦN IV. Tự luận (3,0 điểm — 5 câu)</h2>
+    <div id="list-p4"></div>
+
+    <div class="submit-bar">
+      <button class="btn-primary" id="submit-btn">✅ Nộp bài &amp; Chấm điểm</button>
+      <button class="btn-secondary" id="reset-btn">🔄 Làm lại</button>
+    </div>
+
+    <section class="result-card" id="result-card">
+      <div>Tổng điểm bài làm của bạn</div>
+      <div class="big-score" id="final-score">0,00 / 10</div>
+      <div class="breakdown" id="breakdown"></div>
+    </section>
+
+    <footer>
+      Góc ôn tập lớp 10 — Đề kiểm tra HK I Toán 10 (Mã đề 103)
+    </footer>
+  </div>
+
+  <script>
+    const V = s => `<span class="vec">${s}</span>`;
+    const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+
+    // PHẦN I: 12 câu x 0.25 = 3.0đ
+    const P1 = [
+      [`Cho tam giác đều ABC có cạnh bằng 2, độ dài của |${V('AB')} − ${V('AC')}| bằng?`, ["A. 2", "B. 0", "C. 2√3", "D. 4"], 0, `|${V('AB')} − ${V('AC')}| = |${V('CB')}| = CB = 2.`],
+      [`Cho ba điểm phân biệt A, B, C không thẳng hàng. Đẳng thức nào sau đây đúng?`, [`A. ${V('CA')} + ${V('AB')} = ${V('BC')}`, `B. ${V('CA')} + ${V('AB')} = ${V('AC')}`, `C. ${V('CA')} + ${V('AB')} = ${V('0')}`, `D. ${V('CA')} + ${V('AB')} = ${V('CB')}`], 3, `Quy tắc cộng ba điểm: ${V('CA')} + ${V('AB')} = ${V('CB')}.`],
+      [`Cho tam giác ABC vuông tại A có B̂ = 40°. Góc giữa hai vectơ ${V('CA')} và ${V('CB')} bằng`, ["A. 140°", "B. 50°", "C. 130°", "D. 90°"], 1, `Góc Ĉ = 90° − 40° = 50°. Hai vectơ chung gốc C nên góc giữa chúng là 50°.`],
+      [`Cho đoạn thẳng AB, gọi M là trung điểm của AB. Đẳng thức vectơ nào sau đây đúng?`, [`A. ${V('AB')} = 2${V('MA')}`, `B. ${V('AM')} = ${V('BM')}`, `C. ${V('AM')} = ${F('1','2')}${V('AB')}`, `D. ${V('AB')} = 2${V('BM')}`], 2, `M là trung điểm AB ⇒ ${V('AM')} = ${F('1','2')}${V('AB')}.`],
+      [`Cho tam giác MNP có J là trung điểm của đoạn thẳng NP. Mệnh đề nào dưới đây đúng?`, [`A. ${V('MJ')} = ${F('1','2')}${V('MN')} + ${F('1','2')}${V('MP')}`, `B. ${V('MJ')} = ${V('MN')} + ${V('MP')}`, `C. ${V('MJ')} = ${F('1','3')}${V('MN')} + ${F('1','3')}${V('MP')}`, `D. ${V('MJ')} = 2${V('MN')} + 2${V('MP')}`], 0, `Tính chất trung điểm: ${V('MJ')} = ${F('1','2')}(${V('MN')} + ${V('MP')}).`],
+      [`Trên mặt phẳng tọa độ Oxy cho A(1; 1), B(2; 4). Tìm tọa độ M để tứ giác OBMA là hình bình hành.`, ["A. M(−3; −5)", "B. M(3; −5)", "C. M(3; 5)", "D. M(−3; 5)"], 2, `OBMA là HBH ⇔ ${V('OB')} = ${V('AM')} ⇒ (2; 4) = (x−1; y−1) ⇒ M(3; 5).`],
+      [`Vectơ ${V('MN')} trong hình vẽ (với M(4; 2) và N(−2; 3)) có tọa độ là:`, [`A. ${V('MN')} = (−6; −5)`, `B. ${V('MN')} = (−6; 5)`, `C. ${V('MN')} = (−6; 1)`, `D. ${V('MN')} = (−1; 5)`], 2, `${V('MN')} = (−2 − 4; 3 − 2) = (−6; 1).`],
+      [`Cho số gần đúng a = 2025678 với độ chính xác d = 700. Số quy tròn của a là:`, ["A. 2025000", "B. 2025600", "C. 2026000", "D. 2025700"], 2, `d = 700 (hàng trăm) nên quy tròn đến hàng nghìn ⇒ 2026000.`],
+      [`Trong mặt phẳng Oxy, cho tam giác ABC có A(−1; 2), B(2; 0), C(−3; 1). Tọa độ tâm đường tròn ngoại tiếp I của ΔABC là:`, [`A. I(${F('11','14')}; ${F('13','14')})`, `B. I(${F('11','14')}; −${F('13','14')})`, `C. I(−${F('11','14')}; ${F('13','14')})`, `D. I(−${F('11','14')}; −${F('13','14')})`], 2, `Giải hệ IA² = IB² = IC² ⇒ 6x − 4y = −1 và 4x + 2y = −5 ⇒ I(−11/14; 13/14).`],
+      [`Trong mặt phẳng Oxy, cho A(2; −3) và B(4; 7). Tọa độ trung điểm của đoạn thẳng AB là:`, ["A. (3; 2)", "B. (2; 10)", "C. (6; 4)", "D. (1; 5)"], 0, `Trung điểm: ((2+4)/2; (−3+7)/2) = (3; 2).`],
+      [`Điểm kiểm tra toán của một tổ: 7; 9; 6; 10; 5; 8; 4. Trung vị của mẫu số liệu trên là:`, ["A. 6", "B. 7", "C. 9", "D. 5"], 1, `Sắp xếp tăng dần: 4; 5; 6; <b>7</b>; 8; 9; 10 ⇒ Trung vị là 7.`],
+      [`Bảng số áo bán được (cỡ 36→42): 13; 45; 126; 125; 110; 40; 12. Giá trị mốt (M<sub>o</sub>) của mẫu số liệu là:`, ["A. 42", "B. 126", "C. 12", "D. 38"], 3, `Tần số lớn nhất là 126 ứng với cỡ áo <b>38</b>.`]
+    ];
+
+    // PHẦN II: 2 câu x 4 ý x 0.25 = 2.0đ
+    const P2 = [
+      {
+        title: `Dưới đây là điểm kiểm tra giữa kì I của hai bạn An và Bình:`,
+        table: `<div class="tbl-scroll"><table class="data-tbl">
+          <tr><th>Môn</th><th>Toán</th><th>Lý</th><th>Hóa</th><th>Sinh</th><th>Anh</th><th>Văn</th><th>Sử</th><th>Địa</th><th>CD</th><th>Tin</th><th>CN</th></tr>
+          <tr><th>An</th><td>8</td><td>7,4</td><td>7,8</td><td>8,4</td><td>9</td><td>7</td><td>8</td><td>8,2</td><td>9</td><td>8</td><td>8,3</td></tr>
+          <tr><th>Bình</th><td>8</td><td>9,5</td><td>9,5</td><td>8,5</td><td>9,5</td><td>5</td><td>5,6</td><td>6</td><td>10</td><td>9</td><td>8,5</td></tr>
+        </table></div>`,
+        items: [
+          ["a) Phương sai mẫu số liệu thống kê điểm số của bạn An (làm tròn hàng phần trăm) là 0,33.", true, "x̄_An = 8,1; s²_An ≈ 0,33."],
+          ["b) Khoảng tứ phân vị mẫu số liệu thống kê điểm số của bạn An là ΔQ = 3,5.", false, "Q1 = 7,8; Q3 = 8,4 ⇒ ΔQ = 0,6 ≠ 3,5."],
+          ["c) Độ lệch chuẩn mẫu số liệu thống kê điểm số của bạn Bình (làm tròn hàng phần nghìn) là 1,676.", true, "x̄_Bình = 8,1; s_Bình ≈ 1,676."],
+          ["d) Bạn Bình học đều hơn bạn An.", false, "s_An ≈ 0,574 < s_Bình ≈ 1,676 nên An học đều hơn."]
+        ]
+      },
+      {
+        title: `Trong mặt phẳng tọa độ Oxy, cho tam giác ABC có ba đỉnh A(−3; 0), B(3; 0), C(2; 6).`,
+        table: "",
+        items: [
+          [`a) ${V('OC')} = 6${V('i')} + 2${V('j')}.`, false, `Đúng phải là ${V('OC')} = 2${V('i')} + 6${V('j')}.`],
+          [`b) Gọi G là trọng tâm của tam giác ABC, khi đó tọa độ G(${F('2','3')}; 2).`, true, `G((−3+3+2)/3; (0+0+6)/3) = (2/3; 2).`],
+          [`c) ${V('AB')} · ${V('AC')} = 30.`, true, `${V('AB')} = (6; 0), ${V('AC')} = (5; 6) ⇒ 6·5 + 0·6 = 30.`],
+          [`d) Gọi H(x; y) là trực tâm ΔABC, khi đó x + y = ${F('145','37')}.`, false, `H(2; 5/6) ⇒ x + y = 17/6 ≠ 145/37.`]
+        ]
+      }
+    ];
+
+    // PHẦN III: 4 câu x 0.5 = 2.0đ
+    const P3 = [
+      [`Cho ba lực ${V('F')}<sub>1</sub>, ${V('F')}<sub>2</sub>, ${V('F')}<sub>3</sub> tác dụng vào ô tô tại M đứng yên. Biết F<sub>1</sub> = 25 N, F<sub>2</sub> = 30 N và góc giữa hai lực là 60°. Cường độ F<sub>3</sub> có dạng a√b (a, b ∈ ℕ*, a &gt; 2). Giá trị biểu thức <b>a − 2b</b> bằng bao nhiêu?`, ["-177"], "F₃ = √(25² + 30² + 2·25·30·cos60°) = √2275 = 5√91 ⇒ a = 5, b = 91 ⇒ a − 2b = <b>−177</b>."],
+      [`Trong mặt phẳng Oxy cho A(2; 3), B(4; 2 − 3a). Tam giác OAB vuông tại O thì <b>a</b> bằng bao nhiêu? (làm tròn đến hàng phần trăm)`, ["1.56", "1,56"], `${V('OA')}·${V('OB')} = 0 ⇔ 8 + 3(2 − 3a) = 0 ⇔ a = 14/9 ≈ <b>1,56</b>.`],
+      [`Thuyền đi thẳng đều từ A(5; 9) đến B(18; 25) trong 10 phút. Giữ nguyên vận tốc và hướng đi, sau 15 phút tiếp theo thuyền đến D(x; y). Giá trị <b>2x − y</b> bằng bao nhiêu?`, ["26"], `${V('BD')} = 1,5·${V('AB')} = (19,5; 24) ⇒ D(37,5; 49) ⇒ 2x − y = 75 − 49 = <b>26</b>.`],
+      [`Cho mẫu số liệu: 13, 26, 21, 17, 14, 13, 25, 17, 17, 10, 14, 9. Khoảng biến thiên R bằng bao nhiêu?`, ["17"], "R = Max − Min = 26 − 9 = <b>17</b>."]
+    ];
+
+    // PHẦN IV: Tự luận 3.0đ (chấm tự động theo đáp số & từ khóa)
+    const P4 = [
+      {
+        title: `Tính giá trị trung bình của mẫu số liệu thời gian chạy 100 m (giây):`,
+        pts: 0.5,
+        extra: `<div class="tbl-scroll"><table class="data-tbl"><tr><th>Thời gian</th><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr><tr><th>Số bạn</th><td>5</td><td>7</td><td>10</td><td>8</td><td>6</td></tr></table></div>`,
+        placeholder: "Nhập lời giải hoặc đáp số (VD: 14,08 hoặc 169/12)...",
+        checks: ["14.08", "14,08", "169/12", "507/36"],
+        sol: `n = 5+7+10+8+6 = 36. x̄ = (12·5 + 13·7 + 14·10 + 15·8 + 16·6) / 36 = 507/36 = 169/12 ≈ <b>14,08</b>.`
+      },
+      {
+        title: `Cho tam giác ABC có A(3; 2), B(3; 10), C(6; −5). a) Tìm trung điểm I của AB. b) Tìm D(x; y) để ABCD là hình bình hành.`,
+        pts: 1.0,
+        extra: "",
+        placeholder: "Ví dụ: a) I(3;6) b) D(6;-13)",
+        parts: [
+          { label: "Ý a: I(3; 6)", keys: ["3;6", "3,6"], pts: 0.5 },
+          { label: "Ý b: D(6; -13)", keys: ["6;-13", "6,-13"], pts: 0.5 }
+        ],
+        sol: `a) Trung điểm <b>I(3; 6)</b>. b) ${V('AB')} = ${V('DC')} ⇒ (0; 8) = (6 − x; −5 − y) ⇒ <b>D(6; −13)</b>.`
+      },
+      {
+        title: `Tâm bão đi thẳng đều: lúc 7h00 ở A(120; −50), lúc 9h00 ở B(180; 30). Tìm tọa độ C lúc 12h00.`,
+        pts: 0.5,
+        extra: "",
+        placeholder: "Ví dụ: C(270; 150)",
+        checks: ["270;150", "270,150"],
+        sol: `${V('AB')} = (60; 80) trong 2h. Trong 3h tiếp theo: ${V('BC')} = 1,5·${V('AB')} = (90; 120) ⇒ <b>C(270; 150)</b>.`
+      },
+      {
+        title: `Lực F = 100 N kéo vật đi ngang quãng đường s = 10 m, hợp phương ngang góc 60°. Tính công A (J).`,
+        pts: 0.5,
+        extra: "",
+        placeholder: "Ví dụ: A = 500 J",
+        checks: ["500"],
+        sol: `A = F·s·cos(60°) = 100 · 10 · 0,5 = <b>500 J</b>.`
+      },
+      {
+        title: `Cho A(−4; 5), B(−2; 1), C(2; −2). Tìm tọa độ M trên trục tung Oy để P = |${V('MA')} + ${V('MB')} + 2${V('MC')}| nhỏ nhất.`,
+        pts: 0.5,
+        extra: "",
+        placeholder: "Ví dụ: M(0; 0.5) hoặc M(0; 1/2)",
+        checks: ["0;0.5", "0;0,5", "0;1/2", "0,0.5", "0,1/2"],
+        sol: `Gọi I(−1/2; 1/2) thỏa ${V('IA')} + ${V('IB')} + 2${V('IC')} = ${V('0')}. Khi đó P = 4MI nhỏ nhất ⇔ M là hình chiếu của I lên Oy ⇒ <b>M(0; 1/2)</b>.`
+      }
+    ];
+
+    const stateP1 = {};
+    const stateP2 = {};
+
+    // Render Phần I
+    const l1 = document.getElementById("list-p1");
+    P1.forEach(([q, opts, ans, exp], i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="q-text"><span class="q-tag">Câu ${i+1}</span>${q}</div><div class="opts"></div><div class="fb" id="fb-p1-${i}"></div>`;
+      const box = card.querySelector(".opts");
+      opts.forEach((opt, j) => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.innerHTML = opt;
+        b.onclick = () => {
+          box.querySelectorAll(".opt-btn").forEach(el => el.classList.remove("selected"));
+          b.classList.add("selected");
+          stateP1[i] = j;
+        };
+        box.appendChild(b);
+      });
+      l1.appendChild(card);
+    });
+
+    // Render Phần II
+    const l2 = document.getElementById("list-p2");
+    P2.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="q-text"><span class="q-tag">Câu ${i+1}</span>${item.title}</div>${item.table}`;
+      item.items.forEach(([txt, isTrue, exp], j) => {
+        const row = document.createElement("div");
+        row.className = "tf-row";
+        row.innerHTML = `<span>${txt}</span><div class="tf-btns"><button class="tf-btn">Đúng</button><button class="tf-btn">Sai</button></div>`;
+        const [bT, bF] = row.querySelectorAll(".tf-btn");
+        bT.onclick = () => { bT.classList.add("selected"); bF.classList.remove("selected"); stateP2[`${i}-${j}`] = true; };
+        bF.onclick = () => { bF.classList.add("selected"); bT.classList.remove("selected"); stateP2[`${i}-${j}`] = false; };
+        row.id = `tf-${i}-${j}`;
+        card.appendChild(row);
+      });
+      card.insertAdjacentHTML("beforeend", `<div class="fb" id="fb-p2-${i}"></div>`);
+      l2.appendChild(card);
+    });
+
+    // Render Phần III
+    const l3 = document.getElementById("list-p3");
+    P3.forEach(([q, accepts, exp], i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="q-text"><span class="q-tag">Câu ${i+1} (0,5đ)</span>${q}</div><input class="short-in" id="in-p3-${i}" type="text" placeholder="Nhập đáp số..."><div class="fb" id="fb-p3-${i}"></div>`;
+      l3.appendChild(card);
+    });
+
+    // Render Phần IV
+    const l4 = document.getElementById("list-p4");
+    P4.forEach((item, i) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="q-text"><span class="q-tag">Câu ${i+1} (${item.pts.toString().replace('.',',')}đ)</span>${item.title}</div>${item.extra}<textarea class="essay-in" id="in-p4-${i}" placeholder="${item.placeholder}"></textarea><div class="fb" id="fb-p4-${i}"></div>`;
+      l4.appendChild(card);
+    });
+
+    function norm(s) {
+      return (s || "").toLowerCase().replace(/\s+/g, "").replace(/−/g, "-").replace(/–/g, "-");
+    }
+
+    // Chấm bài
+    document.getElementById("submit-btn").onclick = () => {
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+
+      // Phần I
+      P1.forEach(([q, opts, ans, exp], i) => {
+        const card = l1.children[i];
+        const btns = card.querySelectorAll(".opt-btn");
+        btns.forEach(b => b.classList.remove("correct", "wrong"));
+        const fb = document.getElementById(`fb-p1-${i}`);
+        const pick = stateP1[i];
+        if (pick === ans) {
+          s1 += 0.25;
+          btns[ans].classList.add("correct");
+          fb.className = "fb show ok";
+          fb.innerHTML = `✅ Đúng (+0,25đ) — ${exp}`;
+        } else {
+          if (pick !== undefined) btns[pick].classList.add("wrong");
+          btns[ans].classList.add("correct");
+          fb.className = "fb show no";
+          fb.innerHTML = `❌ Chưa đúng — Đáp án đúng là <b>${["A","B","C","D"][ans]}</b>. ${exp}`;
+        }
+      });
+
+      // Phần II
+      P2.forEach((item, i) => {
+        let notes = [];
+        item.items.forEach(([txt, isTrue, exp], j) => {
+          const row = document.getElementById(`tf-${i}-${j}`);
+          const [bT, bF] = row.querySelectorAll(".tf-btn");
+          bT.classList.remove("correct", "wrong"); bF.classList.remove("correct", "wrong");
+          const pick = stateP2[`${i}-${j}`];
+          if (pick === isTrue) {
+            s2 += 0.25;
+            (isTrue ? bT : bF).classList.add("correct");
+            notes.push(`✅ ${txt.slice(0,2)} Đúng (+0,25đ)`);
+          } else {
+            if (pick !== undefined) (pick ? bT : bF).classList.add("wrong");
+            (isTrue ? bT : bF).classList.add("correct");
+            notes.push(`❌ ${txt.slice(0,2)} Đáp án: <b>${isTrue ? "Đúng" : "Sai"}</b> (${exp})`);
+          }
+        });
+        const fb = document.getElementById(`fb-p2-${i}`);
+        fb.className = "fb show";
+        fb.innerHTML = notes.join("<br>");
+      });
+
+      // Phần III
+      P3.forEach(([q, accepts, exp], i) => {
+        const val = norm(document.getElementById(`in-p3-${i}`).value);
+        const fb = document.getElementById(`fb-p3-${i}`);
+        const ok = accepts.some(a => val === norm(a) || val.replace(",", ".") === norm(a).replace(",", "."));
+        if (ok) {
+          s3 += 0.5;
+          fb.className = "fb show ok";
+          fb.innerHTML = `✅ Đúng (+0,5đ) — ${exp}`;
+        } else {
+          fb.className = "fb show no";
+          fb.innerHTML = `❌ Chưa đúng — ${exp}`;
+        }
+      });
+
+      // Phần IV (Tự luận chấm theo đáp số / từng ý)
+      P4.forEach((item, i) => {
+        const val = norm(document.getElementById(`in-p4-${i}`).value);
+        const fb = document.getElementById(`fb-p4-${i}`);
+        let got = 0;
+        if (item.parts) {
+          let hit = [];
+          item.parts.forEach(p => {
+            if (p.keys.some(k => val.includes(norm(k)))) { got += p.pts; hit.push(p.label); }
+          });
+          s4 += got;
+          fb.className = `fb show ${got === item.pts ? "ok" : got > 0 ? "mid" : "no"}`;
+          fb.innerHTML = `${got === item.pts ? "✅ Đạt trọn điểm" : got > 0 ? "⚠️ Đạt một phần" : "❌ Chưa khớp đáp số"} (+${got.toFixed(2).replace('.',',')} / ${item.pts.toFixed(2).replace('.',',')}đ)<br>Lời giải: ${item.sol}`;
+        } else {
+          const ok = item.checks.some(k => val.includes(norm(k)));
+          if (ok) { got = item.pts; s4 += got; }
+          fb.className = `fb show ${ok ? "ok" : "no"}`;
+          fb.innerHTML = `${ok ? `✅ Đúng (+${got.toFixed(2).replace('.',',')}đ)` : "❌ Chưa tìm thấy đáp số chuẩn"}<br>Lời giải: ${item.sol}`;
+        }
+      });
+
+      const total = s1 + s2 + s3 + s4;
+      document.getElementById("final-score").textContent = `${total.toFixed(2).replace('.',',')} / 10`;
+      const topScore = document.getElementById("top-score");
+      topScore.style.display = "inline-block";
+      topScore.textContent = `${total.toFixed(2).replace('.',',')} / 10`;
+      document.getElementById("breakdown").innerHTML = `
+        <span class="bd-chip">Phần I (TN): <b>${s1.toFixed(2).replace('.',',')} / 3,00</b></span>
+        <span class="bd-chip">Phần II (Đ/S): <b>${s2.toFixed(2).replace('.',',')} / 2,00</b></span>
+        <span class="bd-chip">Phần III (TLN): <b>${s3.toFixed(2).replace('.',',')} / 2,00</b></span>
+        <span class="bd-chip">Phần IV (Tự luận): <b>${s4.toFixed(2).replace('.',',')} / 3,00</b></span>
+      `;
+      const rc = document.getElementById("result-card");
+      rc.classList.add("show");
+      rc.scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("reset-btn").onclick = () => location.reload();
+
+    // Đếm ngược 90 phút
+    let secs = 90 * 60;
+    const tEl = document.getElementById("timer");
+    setInterval(() => {
+      if (secs <= 0) return;
+      secs--;
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      tEl.textContent = `⏱ ${m}:${s}`;
+    }, 1000);
+
+    // Sáng / Tối
+    const btn = document.getElementById("theme-btn");
+    const key = "ontap10_aurora_theme";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(key, t);
+      btn.textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem(key) || "dark");
+    btn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  </script>
+</body>
+</html>
