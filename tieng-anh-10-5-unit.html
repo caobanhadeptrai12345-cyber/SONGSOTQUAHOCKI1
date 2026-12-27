@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Tiếng Anh 10 — Đề cương HK I (Unit 1–5)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ch1: #38bdf8;
+      --ch2: #818cf8;
+      --ch3: #34d399;
+      --ch4: #f472b6;
+      --warn: #f59e0b;
+      --err: #fb7185;
+      --radius: 18px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg: #050814;
+      --surface: rgba(15, 23, 42, 0.74);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --box-bg: rgba(2, 6, 23, 0.62);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --chip-bg: rgba(15, 23, 42, 0.05);
+      --box-bg: rgba(248, 250, 252, 0.95);
+      --shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.28; }
+    [data-theme="light"] .orb { opacity: 0.15; }
+    .o1 { width: 380px; height: 380px; background: #38bdf8; top: -120px; left: -100px; }
+    .o2 { width: 340px; height: 340px; background: #6366f1; top: 35%; right: -100px; }
+    .o3 { width: 320px; height: 320px; background: #10b981; bottom: -120px; left: 20%; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 80px; }
+
+    .topbar {
+      position: sticky; top: 10px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .brand { font-weight: 800; font-size: 0.92rem; padding: 4px 8px; }
+    .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      text-decoration: none; font: inherit; font-size: 0.82rem; font-weight: 600;
+      color: var(--text); background: var(--chip-bg); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .pill:hover { border-color: var(--ch1); }
+    .pill.active { border-color: var(--ch1); color: var(--ch1); background: rgba(56, 189, 248, 0.16); }
+    .score-pill { color: var(--ch3); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.12); }
+
+    .hero {
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px 18px; backdrop-filter: blur(16px);
+      box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      color: var(--ch1); background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+    .unit-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      font: inherit; font-size: 0.88rem; font-weight: 700;
+      color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 14px; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--ch1); }
+    .tab-btn.active {
+      color: #050814; background: linear-gradient(135deg, #38bdf8, #34d399);
+      border-color: transparent; box-shadow: 0 8px 22px rgba(56, 189, 248, 0.3);
+    }
+
+    .unit-panel { display: none; }
+    .unit-panel.active { display: block; }
+
+    .section-head {
+      margin: 22px 0 12px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--sec-color, var(--ch1));
+      color: var(--sec-color, var(--ch1));
+      font-size: 1.18rem; font-weight: 800;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      backdrop-filter: blur(16px); box-shadow: var(--shadow);
+    }
+    .passage {
+      background: var(--box-bg); border: 1px solid var(--border);
+      border-left: 4px solid var(--ch2); border-radius: 12px;
+      padding: 14px; margin-bottom: 14px; font-size: 0.91rem; color: var(--text);
+    }
+    .q-text { font-weight: 700; margin-bottom: 10px; font-size: 0.97rem; }
+    .q-tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; margin-right: 6px;
+      background: rgba(56, 189, 248, 0.16); color: var(--ch1);
+    }
+
+    .opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .opt-btn {
+      text-align: left; font: inherit; font-size: 0.91rem; color: var(--text);
+      background: var(--box-bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; cursor: pointer; transition: border-color 0.18s, background 0.18s;
+    }
+    .opt-btn:hover { border-color: var(--ch1); }
+    .opt-btn.correct { border-color: var(--ch3); background: rgba(52, 211, 153, 0.18); }
+    .opt-btn.wrong { border-color: var(--err); background: rgba(251, 113, 133, 0.18); }
+
+    .write-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .write-in {
+      flex: 1; min-width: 220px; font: inherit; font-size: 0.92rem;
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--box-bg); color: var(--text);
+    }
+    .fb { margin-top: 8px; font-size: 0.88rem; color: var(--text-muted); }
+    .fb.ok { color: var(--ch3); font-weight: 600; }
+    .fb.no { color: var(--err); font-weight: 600; }
+
+    footer { text-align: center; margin-top: 32px; font-size: 0.82rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a class="pill" href="../index.html" style="border-color:var(--ch1);color:var(--ch1);background:rgba(56,189,248,0.14);">← Trang chủ</a>
+        <div class="brand">🇬🇧 Tiếng Anh 10 — 5 Unit</div>
+      </div>
+      <div class="nav-group">
+        <span class="pill score-pill" id="score-box">Đúng: 0 / 161</span>
+        <button class="pill" id="theme-btn" title="Đổi giao diện Sáng/Tối">☀️</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="badge">THPT Nghĩa Hành • Đề cương HK I Tiếng Anh 10 (2026–2027)</div>
+      <h1>Ôn tập Tiếng Anh 10 — Chia theo 5 Unit</h1>
+      <p>Chọn từng Unit bên dưới để luyện trắc nghiệm (chấm đúng/sai ngay lập tức) và viết lại câu tự luận.</p>
+    </section>
+
+    <nav class="unit-tabs" id="unit-tabs">
+      <button class="tab-btn active" data-unit="0">Unit 1: Family Life</button>
+      <button class="tab-btn" data-unit="1">Unit 2: Humans &amp; Environment</button>
+      <button class="tab-btn" data-unit="2">Unit 3: Music</button>
+      <button class="tab-btn" data-unit="3">Unit 4: Community</button>
+      <button class="tab-btn" data-unit="4">Unit 5: Inventions</button>
+    </nav>
+
+    <main id="units-root"></main>
+
+    <footer>
+      Góc ôn tập lớp 10 — Đề cương HK I Tiếng Anh 10 (Unit 1 đến Unit 5)
+    </footer>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        title: "UNIT 1: FAMILY LIFE",
+        color: "#38bdf8",
+        mcq: [
+          ["(Pronunciation) A. housewife B. interested C. opinion D. different", ["A. housewife", "B. interested", "C. opinion", "D. different"], 0],
+          ["(Pronunciation) A. supports B. earns C. divides D. prefers", ["A. supports", "B. earns", "C. divides", "D. prefers"], 0],
+          ["(Stress) A. success B. respect C. support D. grateful", ["A. success", "B. respect", "C. support", "D. grateful"], 3],
+          ["(Stress) A. gratitude B. connection C. groceries D. character", ["A. gratitude", "B. connection", "C. groceries", "D. character"], 1],
+          ["Family ___ are important because they teach children what is right or wrong in life.", ["A. bonds", "B. values", "C. holidays", "D. connections"], 1],
+          ["___ the rubbish in the early morning is a part of my daily routine.", ["A. Putting out", "B. Coming out", "C. Pulling out", "D. Bringing out"], 0],
+          ["___ is a person who works at home and takes care of the house and family.", ["A. Breadwinner", "B. Homemaker", "C. Servant", "D. Houseman"], 1],
+          ["My mother ___ the responsibility for running the household.", ["A. holds", "B. takes", "C. runs", "D. bears"], 1],
+          ["Doing chores as a family will help strengthen ___.", ["A. family bonds", "B. generation gap", "C. family trees", "D. family values"], 0],
+          ["He ___ to the cinema yesterday evening.", ["A. has gone", "B. goes", "C. went", "D. had gone"], 2],
+          ["I'm busy at the moment, ___ on the computer.", ["A. I work", "B. I'm worked", "C. I'm working", "D. I worked"], 2],
+          ["Don't bother me while I ___.", ["A. am working", "B. was working", "C. will work", "D. will have completed"], 0],
+          ["My brother ___ out at weekend.", ["A. doesn't usually go", "B. does usually not go", "C. doesn't usually goes", "D. usually doesn't goes"], 0],
+          ["Bich sometimes ___ chicken noodle soup for breakfast.", ["A. are having", "B. is having", "C. have", "D. has"], 3],
+          ["Look! Minh ___ on stage. She looks so beautiful.", ["A. sings", "B. are singing", "C. is singing", "D. sang"], 2],
+          ["He is ___ a lot of study pressure to win a place at university.", ["A. for", "B. under", "C. in", "D. with"], 1],
+          ["The flood was responsible ___ damaging the crop.", ["A. of", "B. with", "C. about", "D. for"], 3],
+          ["Sharing housework is a good way to teach children to take ___.", ["A. respond", "B. responsible", "C. responsibility", "D. responsiblely"], 2],
+          ["Doing housework together helps ___ family bonds and creates special moments.", ["A. strong", "B. strengthen", "C. strength", "D. strongly"], 1],
+          ["(CLOSEST) ...a <u>wealth</u> of life experiences.", ["A. abundance", "B. resource", "C. property", "D. fortune"], 0],
+          ["(CLOSEST) ...children's <u>gratitude</u> to their parents...", ["A. approval", "B. honour", "C. thankfulness", "D. responsibility"], 2],
+          ["(OPPOSITE) ...are really <u>necessary</u> for kids when they grow up.", ["A. certain", "B. unavoidable", "C. nonessential", "D. inevitable"], 2],
+          ["(OPPOSITE) Family is always the most <u>valuable</u> thing in one's life.", ["A. worthless", "B. helpful", "C. beneficial", "D. precious"], 0],
+          ["(ERROR) Now, I am preparing dinner while my sister tidies up the living room.", ["A. Now", "B. am preparing", "C. while", "D. tidies up"], 3],
+          ["(ERROR) I feel so tired at the moment; therefore, I am wanting to have a sleep.", ["A. feel", "B. therefore", "C. am wanting", "D. have"], 2],
+          ["(Order) Paragraph about improving school environment (a–e):", ["A. e-a-d-b-c", "B. e-b-a-d-c", "C. e-b-a-c-d", "D. b-a-c-e-d"], 3],
+          ["(Order) Volunteer application letter (a–f):", ["A. e-b-a-c-f-d", "B. e-c-f-d-b-a", "C. b-c-d-e-a-f", "D. f-a-c-b-e-d"], 3],
+          ["(Cloze) ...what they need to do to care (28) ___ themselves...", ["A. on", "B. in", "C. of", "D. for"], 3],
+          ["(Cloze) They learn skills (29) ___ they can use in their adult lives...", ["A. when", "B. which", "C. who", "D. where"], 1],
+          ["(Cloze) ...and working as (30) ___ team.", ["A. a", "B. any", "C. every", "D. some"], 0],
+          ["(Cloze) ...they can feel (31) ___ that they've finished the task.", ["A. satisfactory", "B. satisfied", "C. satisfaction", "D. satisfy"], 1],
+          ["(Cloze) ...chores get done sooner (32) ___ parents have less to do.", ["A. because", "B. otherwise", "C. and", "D. but"], 2]
+        ],
+        writing: [
+          ["Q33. It's ages since I last saw a Hollywood film → I haven't ___", "seen a Hollywood film for ages."],
+          ["Q34. I felt that it had been a mistake to write to him → I regretted ___", "writing to him."],
+          ["Q35. Is it all right if I come to club with you tonight? → Would you mind ___", "if I came to the club with you tonight?"],
+          ["Q36. You don't have to finish the work by Saturday → It isn't necessary for ___", "you to finish the work by Saturday."],
+          ["Q37. She's always nervous when she takes an exam → Taking ___", "an exam always makes her nervous."]
+        ]
+      },
+      {
+        title: "UNIT 2: HUMANS AND THE ENVIRONMENT",
+        color: "#818cf8",
+        mcq: [
+          ["(Pronunciation) A. financial B. appliance C. environment D. electricity", ["A. financial", "B. appliance", "C. environment", "D. electricity"], 3],
+          ["(Pronunciation) A. access B. expensive C. entertain D. effect", ["A. access", "B. expensive", "C. entertain", "D. effect"], 2],
+          ["(Stress) A. sustainable B. eco-friendly C. environment D. impossible", ["A. sustainable", "B. eco-friendly", "C. environment", "D. impossible"], 1],
+          ["(Stress) A. greenhouse B. maintain C. lifestyle D. nature", ["A. greenhouse", "B. maintain", "C. lifestyle", "D. nature"], 1],
+          ["Do you know the oldest type of ___ energy is the biomass...?", ["A. remarkable", "B. significant", "C. sustainable", "D. affordable"], 2],
+          ["We buy ___ food at the farmers' market.", ["A. organic", "B. non-organic", "C. healthy", "D. wealthy"], 0],
+          ["In the UK, poor air quality is responsible ___ some 40,000 deaths each year.", ["A. to", "B. for", "C. in", "D. with"], 1],
+          ["Sustainable energy is energy that ___ the needs of the present generations.", ["A. meets", "B. takes", "C. makes", "D. picks"], 0],
+          ["We can't go along here because the road ___.", ["A. is repairing", "B. is repaired", "C. is being repaired", "D. repairs"], 2],
+          ["___ car models always attract great attention at exhibitions.", ["A. Eco-friendly", "B. Wealthy", "C. Passionate", "D. Portable"], 0],
+          ["Remember to turn off your ___ when they are not used.", ["A. household chores", "B. household appliances", "C. household finance", "D. invitations"], 1],
+          ["A modern hospital ___ in this town soon.", ["A. will be built", "B. will build", "C. will built", "D. will be build"], 0],
+          ["You should cut down ___ electricity usage to reduce your carbon footprint.", ["A. in", "B. on", "C. to", "D. for"], 1],
+          ["Money ___ to the homeless shelter by Larry.", ["A. donated", "B. was donating", "C. was donated", "D. donates"], 2],
+          ["This house is going ___ by my mother.", ["A. sold", "B. to be sold", "C. to sold", "D. to sell"], 1],
+          ["The ancient houses ___ by the fire. They are now under reconstruction.", ["A. were destroyed", "B. destroyed", "C. have destroyed", "D. were destroying"], 0],
+          ["Listen! There's someone at the door. I ___ the door for you.", ["A. am going to open", "B. am opening", "C. open", "D. will open"], 3],
+          ["Studies show that doing chores ___ is good for children.", ["A. regular", "B. regularly", "C. regularity", "D. regularities"], 1],
+          ["Housework is work around the house such as ___ cleaning or washing clothes.", ["A. cook", "B. cooks", "C. cooker", "D. cooking"], 3],
+          ["(CLOSEST) ...the <u>emission</u> of carbon dioxide into the atmosphere.", ["A. intake", "B. retake", "C. uptake", "D. discharge"], 3],
+          ["(CLOSEST) ...if we <u>cut down on</u> energy use...", ["A. reuse", "B. reduce", "C. recycle", "D. reproduce"], 1],
+          ["(OPPOSITE) They are <u>criticised</u> for having acted irresponsibly...", ["A. blamed", "B. condemned", "C. denounced", "D. commended"], 3],
+          ["(OPPOSITE) The factory was <u>fined</u> for having dumped rubbish...", ["A. penalized", "B. levied", "C. punished", "D. compensated"], 3],
+          ["(ERROR) Their house painted more than 100 years ago...", ["A. 100 years ago", "B. painted", "C. aren't going to", "D. done"], 1],
+          ["(ERROR) Look at the dark clouds! It will rain heavily.", ["A. Look at", "B. will rain", "C. clouds", "D. heavily"], 1],
+          ["(Order) Letter about improving gender equality (a–f):", ["A. b-a-d-e-c-f", "B. b-d-e-a-c-f", "C. b-c-a-e-d-f", "D. b-e-d-a-c-f"], 1],
+          ["(Order) Letter about lack of air conditioning in 10A4 (a–f):", ["A. d-b-a-c-f-e", "B. b-d-e-a-c-f", "C. b-d-c-a-f-e", "D. b-d-a-c-f-e"], 2],
+          ["(Reading) Which is the most suitable title for the passage?", ["A. Major Supermarket Chains", "B. Grocers vs. Supermarkets", "C. Sustainable Supermarkets", "D. Friendly Supermarkets"], 2],
+          ["(Reading) According to paragraph 2, more and more people want supermarkets to ___.", ["A. compost all plastic wastage", "B. donate some of their food surplus", "C. reduce their plastic waste", "D. lower their prices for local farmers"], 2],
+          ["(Reading) The word 'backlash' is closest in meaning to ___.", ["A. agreement", "B. request", "C. reaction", "D. benefit"], 2],
+          ["(Reading) The phrase 'the lion's share' is closest in meaning to ___.", ["A. the largest part", "B. the best choice", "C. the animal's food", "D. the royal dish"], 0],
+          ["(Reading) Which statement is TRUE, according to the passage?", ["A. Supermarkets are not telling people how much food they are actually wasting.", "B. Berlin grocer doesn't allow own containers.", "C. Supermarkets deny plastic causes damage.", "D. Farmdrop stores large amounts of food."], 0]
+        ],
+        writing: [
+          ["Q33. People eat 40 million hamburgers every day → 40 million hamburgers ___ every day.", "are eaten"],
+          ["Q34. People speak English all over the world → English ___ all over the world.", "is spoken"],
+          ["Q35. Where did they invent gun powder? → Where ___ gun powder ___?", "was ... invented"],
+          ["Q36. The police didn't find the missing girl last weekend → The missing girl ___ last weekend.", "wasn't found by the police"],
+          ["Q37. Tourists don't visit this museum very often → This museum ___ very often.", "isn't visited by tourists"]
+        ]
+      },
+      {
+        title: "UNIT 3: MUSIC",
+        color: "#34d399",
+        mcq: [
+          ["(Pronunciation) A. single B. music C. contest D. release", ["A. single", "B. music", "C. contest", "D. release"], 1],
+          ["(Pronunciation) A. compose B. purchase C. release D. increase", ["A. compose", "B. purchase", "C. release", "D. increase"], 0],
+          ["(Stress) A. become B. idol C. comment D. season", ["A. become", "B. idol", "C. comment", "D. season"], 0],
+          ["(Stress) A. perform B. release C. receive D. talent", ["A. perform", "B. release", "C. receive", "D. talent"], 3],
+          ["My family really loves Japanese food, ___ we order it twice a week.", ["A. yet", "B. so", "C. but", "D. nor"], 1],
+          ["Van Cao was a gifted composer, ___ he won many national prizes.", ["A. or", "B. and", "C. so", "D. yet"], 1],
+          ["I should practice more for the competition, ___ my health hasn't been excellent recently.", ["A. and", "B. so", "C. but", "D. or"], 2],
+          ["My parents decided ___ a taxi because it was late.", ["A. take", "B. to take", "C. taking", "D. took"], 1],
+          ["It began ___ when I was in London last Saturday.", ["A. rain", "B. to rain", "C. rained", "D. rains"], 1],
+          ["I saw her ___ the street.", ["A. to cross", "B. crossed", "C. crosses", "D. cross"], 3],
+          ["Nguyen Thuc Thuy Tien left a positive impression on both judges and ___.", ["A. spectators", "B. viewers", "C. audience", "D. passer-by"], 2],
+          ["When he was a teenager, he ___ at the local theatre in his home town.", ["A. performed", "B. attracted", "C. decided", "D. relaxed"], 0],
+          ["She has joined the panel of ___ the popular TV talent show.", ["A. audience", "B. judges", "C. viewers", "D. watchers"], 1],
+          ["Can you play any ___? - Yes, the flute and the guitar.", ["A. musical tools", "B. pieces of music", "C. musical instruments", "D. musical devices"], 2],
+          ["Two of the four contestants will be ___ after tonight's show.", ["A. composed", "B. removed", "C. eliminated", "D. terminated"], 2],
+          ["Judges travel all round America ___ search of the best singers.", ["A. on", "B. in", "C. at", "D. for"], 1],
+          ["We're seeking ___ the talented musician to join our entertainment company.", ["A. for", "B. in", "C. on", "D. at"], 0],
+          ["The X-factor is a television singing competition ___ in the United Kingdom.", ["A. originate", "B. originated", "C. originating", "D. origination"], 2],
+          ["We're best friends as we have a ___ interest in music.", ["A. passion", "B. passionately", "C. passionless", "D. passionate"], 3],
+          ["(CLOSEST) ...the Grand Music <u>competition</u>.", ["A. show", "B. quiz", "C. contest", "D. tour"], 2],
+          ["(CLOSEST) ...which <u>originated</u> in North California...", ["A. came from", "B. finished", "C. made", "D. recognized"], 0],
+          ["(OPPOSITE) It's <u>incredible</u> that his new song leads...", ["A. beyond belief", "B. believable", "C. implausible", "D. unbelievable"], 1],
+          ["(OPPOSITE) ...becomes wildly <u>popular</u> among the youth.", ["A. appealing", "B. attractive", "C. unknown", "D. common"], 2],
+          ["(ERROR) Sue plans study abroad next year according to her parent's advice.", ["A. plans", "B. study", "C. according to", "D. advice"], 1],
+          ["(ERROR) Don't forget calling me as soon as you arrive here.", ["A. Don't", "B. forget", "C. calling", "D. arrive"], 2],
+          ["(Order) Jack & Emily conversation about a restaurant:", ["A. c-d-a-b-e", "B. a-d-c-b-e", "C. c-d-e-b-a", "D. e-a-b-c-d"], 0],
+          ["(Order) Jane & Sam conversation about Sarah's party:", ["A. a-b-c", "B. b-a-c", "C. c-b-a", "D. b-c-a"], 0],
+          ["(Reading) What is TRUE about The Voice program?", ["A. It originated in Holland.", "B. First aired on NBC in Holland.", "C. It was a failure in Holland.", "D. First aired on BBC."], 0],
+          ["(Reading) What is a requirement for contestants?", ["A. Over 10 years old.", "B. At least 15 years old.", "C. At least 13 years old.", "D. Over 30 years old."], 1],
+          ["(Reading) Who decide on the winner of each season?", ["A. Coaches and TV audience", "B. Coaches and advisor", "C. Television audience", "D. Contestants' parents"], 2],
+          ["(Reading) By what means can people vote?", ["A. Text messages, internet, post letters", "B. Youtube views and online voting", "C. Facebook sharing", "D. Text messages and online buying of performances"], 3],
+          ["(Reading) What is the prize for winning a The Voice season?", ["A. A music company and $100,000", "B. Becoming a coach", "C. A record contract worth $100,000", "D. A large amount of money and chance to work with a music company"], 3]
+        ],
+        writing: [
+          ["Q1. I'd like to go to the party / I'm too busy. (but)", "I'd like to go to the party, but I'm too busy."],
+          ["Q2. It was sunny / Lan took an umbrella. (so)", "It was sunny, so Lan took an umbrella."],
+          ["Q3. Anna is an amazing dancer / Her parents are proud of her. (and)", "Anna is an amazing dancer, and her parents are proud of her."],
+          ["Q4. You can vote online / You can send text messages. (or)", "You can vote online for your favourite singer, or you can send text messages."],
+          ["Q5. Lisa went shopping yesterday / She didn't buy anything. (but)", "Lisa went shopping yesterday, but she didn't buy anything."]
+        ]
+      },
+      {
+        title: "UNIT 4: FOR A BETTER COMMUNITY",
+        color: "#f472b6",
+        mcq: [
+          ["(Pronunciation) A. rural B. surprise C. successful D. volunteer", ["A. rural", "B. surprise", "C. successful", "D. volunteer"], 0],
+          ["(Pronunciation) A. application B. benefit C. non-profit D. narrow-minded", ["A. application", "B. benefit", "C. non-profit", "D. narrow-minded"], 1],
+          ["(Stress) A. ensuring B. protecting C. providing D. widening", ["A. ensuring", "B. protecting", "C. providing", "D. widening"], 3],
+          ["(Stress) A. donate B. apply C. provide D. study", ["A. donate", "B. apply", "C. provide", "D. study"], 3],
+          ["He is very ___. He is always willing to give a lot of money to charity.", ["A. honest", "B. generous", "C. enthusiastic", "D. modest"], 1],
+          ["If you can do something to help others, you will find your life ___.", ["A. meaningful", "B. meaningless", "C. helpless", "D. interested"], 0],
+          ["The school is difficult to get to because it is located in a ___ area.", ["A. remote", "B. cheerful", "C. confused", "D. practical"], 0],
+          ["If you don't have time to volunteer, you can ___ money and food.", ["A. participate", "B. boost", "C. donate", "D. deliver"], 2],
+          ["Our club needs more ___ to clean up the park at the weekend.", ["A. spectators", "B. assistants", "C. volunteers", "D. electrician"], 2],
+          ["These ___ children encounter many problems and really need our help.", ["A. disadvantaged", "B. advantaged", "C. disadvantage", "D. advantage"], 0],
+          ["We need to be ___ when we record the donations.", ["A. careful", "B. careless", "C. carelessly", "D. carefully"], 0],
+          ["While Lan ___ as a volunteer in the countryside, she met an old friend.", ["A. was working", "B. worked", "C. had worked", "D. works"], 0],
+          ["I was revising for my civics class when my dad ___ me about the volunteer job.", ["A. tell", "B. was telling", "C. told", "D. had told"], 2],
+          ["Last Sunday, our volunteer team ___ a lot of food packages to homeless people.", ["A. were bringing", "B. brought", "C. have brought", "D. had brought"], 1],
+          ["I ___ near the fence when suddenly I ___ the voices.", ["A. stood - heard", "B. stood - was hearing", "C. was standing - heard", "D. was standing - was hearing"], 2],
+          ["I ___ my report when my boss ___ the hall.", ["A. made - was entering", "B. made - entered", "C. was making - was entering", "D. was making - entered"], 3],
+          ["When I ___ my best friend, she ___ as a voluntary teacher.", ["A. met - was working", "B. was meeting - was working", "C. met - worked", "D. was meeting - worked"], 0],
+          ["Like Vietnamese, Thai people also depend ___ water for their crops.", ["A. against", "B. for", "C. in", "D. on"], 3],
+          ["Internet and social networks help us easily interact ___ people all over the world.", ["A. in", "B. of", "C. on", "D. with"], 3],
+          ["(CLOSEST) ...seeking for the <u>talented</u> musician...", ["A. good", "B. famous", "C. great", "D. gifted"], 3],
+          ["(CLOSEST) ...by <u>reducing</u> carbon footprints in our homes.", ["A. putting up with", "B. getting down to", "C. cutting down on", "D. going back to"], 2],
+          ["(OPPOSITE) ...computers with superhuman <u>intelligence</u>...", ["A. awareness", "B. perception", "C. stupidity", "D. wisdom"], 2],
+          ["(OPPOSITE) Speakers are too <u>bulky</u>.", ["A. giant", "B. heavy", "C. large", "D. tiny"], 3],
+          ["(ERROR) Lan should seriously consider to become a singer.", ["A. should", "B. to become", "C. a great", "D. talent"], 1],
+          ["(ERROR) We hope having a chance to study together at the same university.", ["A. having", "B. to study", "C. at", "D. the same"], 0],
+          ["(Order) Nam & Minh conversation about dinner/football:", ["A. a-b-c-d-e", "B. b-c-d-e-a", "C. d-e-a-b-c", "D. c-b-a-e-d"], 2],
+          ["(Order) Nam & Mark conversation about working out:", ["A. c-a-b", "B. b-c-a", "C. c-b-a", "D. a-c-b"], 3],
+          ["(Cloze) Coming from a (28) ___ country, I got quite a shock...", ["A. rich", "B. comfortable", "C. well-paid", "D. luxurious"], 0],
+          ["(Cloze) But after a few days I got used to (29) ___ there.", ["A. lived", "B. living", "C. lives", "D. lively"], 1],
+          ["(Cloze) One of my jobs was to supply the village (30) ___ water.", ["A. for", "B. on", "C. with", "D. from"], 2],
+          ["(Cloze) ...used to spend a long time every day (31) ___ heavy pots...", ["A. carrying", "B. wearing", "C. holding", "D. drinking"], 0],
+          ["(Cloze) (32) ___ these pipes were not really perfect, they still made a great difference.", ["A. If", "B. Because", "C. When", "D. Although"], 3],
+          ["(Cloze) ...recommend it to anyone (33) ___ was considering working for a charity.", ["A. which", "B. when", "C. where", "D. who"], 3]
+        ],
+        writing: [
+          ["Q1. The Internet helps us communicate easily... → Easy communication is one of ___", "the benefits of the Internet."],
+          ["Q2. Lan started to live in Da Lat 4 years ago → Lan has ___", "lived in Da Lat for 4 years."],
+          ["Q3. My son began to study English when he was young → My son has ___", "studied English since he was young."],
+          ["Q4. ...thanks to the invention of the email → The invention of the email enables ___", "us to exchange information conveniently."],
+          ["Q5. 3D printing helps reduce production costs → 3D printing is used ___", "to help reduce production costs."]
+        ]
+      },
+      {
+        title: "UNIT 5: INVENTIONS",
+        color: "#f59e0b",
+        mcq: [
+          ["(Pronunciation) A. costly B. mature C. portable D. smartphone", ["A. costly", "B. mature", "C. portable", "D. smartphone"], 1],
+          ["(Pronunciation) A. intelligent B. profile C. science D. versatile", ["A. intelligent", "B. profile", "C. science", "D. versatile"], 0],
+          ["(Stress) A. invention B. computer C. holiday D. detective", ["A. invention", "B. computer", "C. holiday", "D. detective"], 2],
+          ["(Stress) A. Internet B. attention C. invention D. advantage", ["A. Internet", "B. attention", "C. invention", "D. advantage"], 0],
+          ["Dave ___ Chinese for six years now. He likes it.", ["A. studies", "B. studied", "C. has studied", "D. will study"], 2],
+          ["We have worked here ___ 2002.", ["A. for", "B. since", "C. in", "D. to"], 1],
+          ["Until now, the disease ___ over thirty thousand people worldwide.", ["A. has killed", "B. killed", "C. kills", "D. is killing"], 0],
+          ["Thomas ___ for Google since 2014.", ["A. has worked", "B. is working", "C. was working", "D. worked"], 0],
+          ["Most of my friends enjoy ___ football on television.", ["A. watch", "B. to watch", "C. watching", "D. watched"], 2],
+          ["I'm sorry. Mark isn't here now. He ___ to the post office.", ["A. went", "B. goes", "C. has been", "D. has gone"], 3],
+          ["You can send and receive e-mails from a ___.", ["A. charger", "B. printer", "C. smartphone", "D. USB"], 2],
+          ["Many young people carry earbuds as they are small, light, and ___.", ["A. chargeable", "B. economical", "C. portable", "D. transferable"], 2],
+          ["Modern smartphones nowadays do not have many ___ to look better.", ["A. buttons", "B. keyboards", "C. screens", "D. pens"], 0],
+          ["Dung spilled his coffee on his desk and so now there is a ___ on the desk.", ["A. crack", "B. wound", "C. cut", "D. stain"], 3],
+          ["Be careful when using electrical ___.", ["A. equipment", "B. experiment", "C. experience", "D. exception"], 0],
+          ["Sophia is a humanoid robot which can communicate ___ people.", ["A. to", "B. for", "C. with", "D. on"], 2],
+          ["The two fabrics of Velcro stick together thanks ___ the hooks and loops.", ["A. by", "B. for", "C. of", "D. to"], 3],
+          ["A robot vacuum cleaner is a ___ device in your home.", ["A. help", "B. helpless", "C. helpful", "D. helpfully"], 2],
+          ["___ cars can work with little human control.", ["A. Driver", "B. Driven", "C. Driverless", "D. Non-driver"], 2],
+          ["(CLOSEST) There are many traffic <u>jams</u> during rush hour.", ["A. congestion", "B. riders", "C. road signs", "D. transportation"], 0],
+          ["(CLOSEST) When <u>collapsing</u> the wings, a flying car...", ["A. dropping", "B. fixing", "C. folding", "D. opening"], 2],
+          ["(OPPOSITE) ...his patriotic <u>wartime</u> songs.", ["A. fight time", "B. peacetime", "C. battle time", "D. tranquil time"], 1],
+          ["(OPPOSITE) ...computers with superhuman <u>intelligence</u>...", ["A. awareness", "B. perception", "C. stupidity", "D. wisdom"], 2],
+          ["(ERROR) Vaccination has been used for a long time for prevent diseases.", ["A. has", "B. been used", "C. a long time", "D. prevent"], 3],
+          ["(ERROR) Many teenagers prefer chatting on the computer to meet face to face.", ["A. prefer", "B. chatting", "C. to", "D. meet"], 3],
+          ["(Order) Alex & Sue conversation about online classes:", ["A. c-b-a-e-d", "B. c-e-d-b-a", "C. d-b-a-e-c", "D. d-e-a-b-c"], 0],
+          ["(Order) Letter to Mike about doing chores:", ["A. b-c-a-e-d-f", "B. b-d-e-a-c-f", "C. b-a-d-e-c-f", "D. b-e-d-a-c-f"], 1],
+          ["(Reading) The word 'substitute' is closest in meaning to ___.", ["A. addition", "B. alternative", "C. imitation", "D. solution"], 1],
+          ["(Reading) Which is NOT true about Cervilla's invention?", ["A. Happens at atmospheric temp.", "B. Imitates nature.", "C. Requires no electricity.", "D. Uses enzymes to break down water."], 3],
+          ["(Reading) The word 'it' in the passage refers to ___.", ["A. enzyme", "B. molybdenum", "C. petrol", "D. water"], 1],
+          ["(Reading) The word 'vanished' is opposite in meaning to ___.", ["A. appeared", "B. produced", "C. introduced", "D. invented"], 0],
+          ["(Reading) Water-fueled cars may contribute to ___.", ["A. save energy", "B. save environment", "C. save money", "D. save time"], 1]
+        ],
+        writing: [
+          ["Q1. Ms Hoa started teaching English in 2000 → Ms Hoa has ___", "taught English since 2000."],
+          ["Q2. Learning Japanese is very difficult but interesting → It is ___", "very difficult but interesting to learn Japanese."],
+          ["Q3. 3D printing is used to make 3D objects → 3D printing allows ___", "us to make three-dimensional objects."],
+          ["Q4. Driverless cars can help reduce accidents → Driverless cars can be useful ___", "for reducing road traffic accidents."],
+          ["Q5. We should not leave the door open → We should avoid ___", "leaving the door open."]
+        ]
+      }
+    ];
+
+    const totalMCQ = DATA.reduce((acc, u) => acc + u.mcq.length, 0);
+    let correctCount = 0;
+    const answered = new Set();
+
+    const root = document.getElementById("units-root");
+    DATA.forEach((unit, uIdx) => {
+      const panel = document.createElement("section");
+      panel.className = "unit-panel" + (uIdx === 0 ? " active" : "");
+      panel.id = `unit-${uIdx}`;
+
+      panel.innerHTML = `<h2 class="section-head" style="--sec-color:${unit.color};">📘 ${unit.title} — Phần Trắc nghiệm (${unit.mcq.length} câu)</h2>`;
+
+      unit.mcq.forEach(([q, opts, ans], qIdx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<div class="q-text"><span class="q-tag">Câu ${qIdx + 1}</span>${q}</div><div class="opts"></div>`;
+        const box = card.querySelector(".opts");
+        opts.forEach((opt, j) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn";
+          b.textContent = opt;
+          b.onclick = () => {
+            box.querySelectorAll(".opt-btn").forEach(el => el.classList.remove("correct", "wrong"));
+            const key = `${uIdx}-${qIdx}`;
+            if (j === ans) {
+              b.classList.add("correct");
+              if (!answered.has(key)) {
+                answered.add(key);
+                correctCount++;
+                document.getElementById("score-box").textContent = `Đúng: ${correctCount} / ${totalMCQ}`;
+              }
+            } else {
+              b.classList.add("wrong");
+              box.children[ans].classList.add("correct");
+              answered.add(key);
+            }
+          };
+          box.appendChild(b);
+        });
+        panel.appendChild(card);
+      });
+
+      const wHead = document.createElement("h2");
+      wHead.className = "section-head";
+      wHead.style.setProperty("--sec-color", unit.color);
+      wHead.textContent = `✍️ ${unit.title} — Phần Tự luận (Viết lại câu)`;
+      panel.appendChild(wHead);
+
+      unit.writing.forEach(([prompt, ans]) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="q-text">${prompt}</div>
+          <div class="write-row">
+            <input class="write-in" type="text" placeholder="Gõ câu trả lời...">
+            <button class="pill">Xem đáp án</button>
+          </div>
+          <div class="fb"></div>
+        `;
+        const inp = card.querySelector(".write-in");
+        const btn = card.querySelector(".pill");
+        const fb = card.querySelector(".fb");
+        btn.onclick = () => {
+          fb.className = "fb ok";
+          fb.innerHTML = `Đáp án gợi ý: <b>${ans}</b>`;
+        };
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Enter") btn.click();
+        });
+        panel.appendChild(card);
+      });
+
+      root.appendChild(panel);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".unit-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`unit-${btn.dataset.unit}`).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
+
+    document.getElementById("score-box").textContent = `Đúng: 0 / ${totalMCQ}`;
+
+    const themeBtn = document.getElementById("theme-btn");
+    const tKey = "ontap10_aurora_theme";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(tKey, t);
+      themeBtn.textContent = t === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem(tKey) || "dark");
+    themeBtn.onclick = () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  </script>
+</body>
+</html>
